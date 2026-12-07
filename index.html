@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Urban Threads Boutique — Fashion for the Whole Family | Janakpur</title>
-<meta name="description" content="Urban Threads Boutique, Janakpur — men's, women's and kids' clothing. New arrivals, fair prices, easy order enquiry. Demo website: all prices are samples.">
+<meta name="description" content="Urban Threads Boutique, Janakpur — men's, women's and kids' clothing. New arrivals from NPR 999 (sample), sizes XS–XXL, try in store before you order. Demo website: all prices are samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <style>
 /* ============ DESIGN TOKENS — Lesson 1: one primary in 10 shades, one neutral scale ============ */
 :root{
-  /* Primary: emerald */
+  /* Primary: emerald (kept from v1) */
   --primary-50:#ECFDF5; --primary-100:#D1FAE5; --primary-200:#A7F3D0; --primary-300:#6EE7B7;
   --primary-400:#34D399; --primary-500:#10B981; --primary-600:#059669; --primary-700:#047857;
   --primary-800:#065F46; --primary-900:#064E3B;
@@ -19,685 +20,1059 @@
   --neutral-50:#F8FAFC; --neutral-100:#F1F5F9; --neutral-200:#E2E8F0; --neutral-300:#CBD5E1;
   --neutral-400:#94A3B8; --neutral-500:#64748B; --neutral-600:#475569; --neutral-700:#334155;
   --neutral-800:#1E293B; --neutral-900:#0F172A;
-  /* Accent (spent sparingly — price tags, badges, one CTA accent) */
+  /* Accent — amber, spent sparingly (price tags, badges, the stitch) */
   --accent-100:#FEF3C7; --accent-500:#D97706; --accent-600:#B45309; --accent-700:#92400E;
   /* Semantic */
-  --success-500:#16A34A; --success-100:#DCFCE7;
-  --error-500:#DC2626; --error-100:#FEE2E2;
+  --success-100:#DCFCE7; --success-500:#16A34A; --success-700:#15803D;
+  --error-100:#FEE2E2; --error-500:#DC2626; --error-700:#B91C1C;
   --bg:var(--neutral-50);
   --surface:#FFFFFF;
   --text:var(--neutral-900);
   --text-muted:var(--neutral-600);
   --border:var(--neutral-200);
-  --radius:14px;
-  --shadow:0 10px 30px rgba(15,23,42,.08);
+  --radius:13px; --radius-lg:21px;
+  /* Golden ratio (phi = 1.618) — type scale: two phi chains, 13→21→34→55 and 16→26→42→68 */
+  --fs-xs:.8125rem; /* 13px — captions, eyebrows, badges */
+  --fs-base:1rem; /* 16px — body */
+  --fs-lg:1.3125rem; /* 21px — card titles, subheads */
+  --fs-xl:1.625rem; /* 26px — small headings */
+  --fs-2xl:2.125rem; /* 34px */
+  --fs-3xl:2.625rem; /* 42px — section headings */
+  --fs-4xl:3.4375rem; /* 55px */
+  --fs-5xl:4.25rem; /* 68px — hero headline */
+  /* Spacing scale — Fibonacci steps; consecutive ratio → 1.618 */
+  --sp-1:8px; --sp-2:13px; --sp-3:21px; --sp-4:34px; --sp-5:55px; --sp-6:89px;
+  /* Prose measure — 610px is a Fibonacci number (610 / 377 = 1.618) */
+  --measure:610px;
+  --shadow-sm:0 2px 10px rgba(15,23,42,.07);
+  --shadow-md:0 10px 30px rgba(15,23,42,.12);
+  --shadow-lg:0 24px 60px rgba(15,23,42,.2);
   --font-display:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1160px;
+  --header-h:66px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:1rem;-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:1rem;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
 a{color:var(--primary-700);text-decoration:none}
 a:hover{text-decoration:underline}
 h1,h2,h3{font-family:var(--font-display);line-height:1.15;color:var(--neutral-900);letter-spacing:-.01em}
-h2{font-size:1.75rem;font-weight:700}
-h3{font-size:1.15rem;font-weight:600}
+h2{font-size:clamp(1.625rem,4.6vw,2.625rem);font-weight:700}
+h3{font-size:var(--fs-lg);font-weight:600}
 p{color:var(--text-muted)}
-.container{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
-.eyebrow{font-family:var(--font-display);font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-700)}
-section{padding:56px 0}
-:focus-visible{outline:3px solid var(--primary-600);outline-offset:2px;border-radius:4px}
 button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--primary-600);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;left:12px;top:-89px;z-index:200;background:var(--primary-900);color:#fff;padding:var(--sp-1) var(--sp-2);border-radius:var(--sp-1);transition:top .2s}
+.skip-link:focus{top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--sp-3)}
+.eyebrow{font-family:var(--font-display);font-size:var(--fs-xs);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--primary-700)}
+.eyebrow.on-dark{color:var(--primary-300)}
+.section{padding:var(--sp-6) 0}
+.section-head{max-width:var(--measure);margin-bottom:var(--sp-4)}
+.section-head h2{margin:var(--sp-2) 0}
+.section-head p{font-size:var(--fs-base)}
+.center{text-align:center;margin-left:auto;margin-right:auto}
 
-/* ============ DEMO NOTICE ============ */
-.demo-bar{background:var(--primary-900);color:var(--primary-100);font-size:.85rem;text-align:center;padding:8px 16px}
-.demo-bar strong{color:#fff}
+/* ============ Demo bar ============ */
+.demo-bar{background:var(--primary-900);color:var(--primary-100);font-size:var(--fs-xs);text-align:center;padding:var(--sp-1) var(--sp-2)}
+.demo-bar b{color:#fff}
 
-/* ============ HEADER ============ */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(6px)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1120px;margin:0 auto}
-/* Lesson 7: the word IS the logo — bold wordmark, one letter carries the idea.
-   The "U" in URBAN is stitched: a dashed thread line runs through it. */
-.logo{font-family:var(--font-display);font-weight:800;font-size:1.3rem;line-height:1;color:var(--neutral-900);letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+/* ============ Header ============ */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.site-header .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:var(--sp-2) var(--sp-3);max-width:var(--max);margin:0 auto}
+/* Lesson 7: the word IS the logo — bold wordmark, the "U" carries a dashed amber stitch. */
+.logo{font-family:var(--font-display);font-weight:800;font-size:var(--fs-xl);line-height:1;color:var(--neutral-900);letter-spacing:.02em;display:flex;align-items:center;gap:var(--sp-1);flex:none}
 .logo:hover{text-decoration:none}
 .logo .u-stitch{position:relative;display:inline-block;color:var(--primary-700)}
 .logo .u-stitch::after{content:"";position:absolute;left:-2px;right:-2px;bottom:2px;border-bottom:3px dashed var(--accent-500)}
-.logo small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.28em;color:var(--neutral-500);margin-top:3px}
-nav.main-nav{display:flex;gap:4px}
-nav.main-nav a{color:var(--neutral-700);font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px}
-nav.main-nav a:hover{color:var(--primary-700);background:var(--primary-50);text-decoration:none}
-.header-cta{display:inline-flex}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1;padding:14px 24px;border-radius:10px;border:2px solid transparent;transition:background .2s ease,transform .2s ease,box-shadow .2s ease;text-decoration:none}
+.logo small{display:block;font-size:var(--fs-xs);font-weight:700;letter-spacing:.18em;color:var(--neutral-500);margin-top:3px}
+.nav{display:flex;gap:var(--sp-1)}
+.nav a{color:var(--neutral-700);font-weight:700;font-size:var(--fs-base);padding:var(--sp-1) var(--sp-2);border-radius:8px}
+.nav a:hover{color:var(--primary-700);background:var(--primary-50);text-decoration:none}
+.nav-toggle{display:none;background:none;border:1.5px solid var(--neutral-300);border-radius:var(--sp-1);padding:var(--sp-1) var(--sp-2);color:var(--neutral-800)}
+.nav-toggle svg{width:20px;height:20px;display:block}
+.mobile-nav{display:none;background:#fff;border-bottom:1px solid var(--border);padding:var(--sp-1) var(--sp-3) var(--sp-2)}
+.mobile-nav a{display:block;color:var(--neutral-700);font-weight:700;padding:var(--sp-2) var(--sp-1);border-bottom:1px solid var(--neutral-100)}
+.mobile-nav a:last-child{border-bottom:0}
+.mobile-nav.open{display:block}
+
+/* ============ Buttons — plain, calm: solid colours, quiet hover ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);font-family:var(--font-display);font-weight:700;font-size:1rem;border-radius:999px;padding:var(--sp-2) var(--sp-3);border:0;transition:background .2s ease,transform .2s ease,box-shadow .2s ease;text-align:center;white-space:nowrap;text-decoration:none}
 .btn:hover{text-decoration:none}
-.btn-primary{background:var(--primary-700);color:#fff;box-shadow:0 6px 16px rgba(4,120,87,.28)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--primary-700);color:#fff;box-shadow:0 6px 16px rgba(4,120,87,.22)}
 .btn-primary:hover{background:var(--primary-800);transform:translateY(-1px)}
-.btn-outline{background:#fff;border-color:var(--primary-700);color:var(--primary-700)}
+.btn-amber{background:var(--accent-600);color:#fff;box-shadow:0 6px 16px rgba(180,83,9,.22)}
+.btn-amber:hover{background:var(--accent-700);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-outline{background:#fff;border:2px solid var(--primary-700);color:var(--primary-700)}
 .btn-outline:hover{background:var(--primary-50)}
-.btn-sm{padding:10px 18px;font-size:.92rem}
-.btn svg{flex:none}
+.btn-sm{padding:var(--sp-1) var(--sp-2);font-size:var(--fs-base)}
+.btn .arr{font-weight:800}
 
-/* ============ HERO — Lesson 6: one focal point, headline = the real offer ============ */
-.hero{background:linear-gradient(180deg,var(--primary-50) 0%,#fff 100%);padding:64px 0 72px}
-.hero-grid{display:grid;gap:40px;align-items:center}
-.hero h1{font-size:2.5rem;font-weight:800;margin:14px 0 16px}
-.hero h1 em{font-style:normal;color:var(--primary-700)}
-.hero h1 .price-line{display:block;font-size:1.35rem;font-weight:600;color:var(--accent-700);margin-top:10px;letter-spacing:0}
-.hero p.lead{font-size:1.12rem;max-width:34rem}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-note{margin-top:18px;font-size:.9rem;color:var(--neutral-500)}
-.hero-note strong{color:var(--neutral-700)}
-/* Hero visual: one big SVG — a clothes rail with hanging garments. It tells the story. */
-.hero-visual{background:linear-gradient(160deg,var(--primary-100),var(--primary-50) 60%,#fff);border:1px solid var(--primary-200);border-radius:20px;padding:28px 20px 8px;box-shadow:var(--shadow)}
-.hero-visual figcaption{text-align:center;font-size:.85rem;color:var(--neutral-600);padding:10px 0 14px;font-weight:600}
-.hero-visual figcaption span{color:var(--primary-700)}
+/* ============ IRIS HERO — scroll-driven, YRT style: one real photo, one focal point.
+   The photo blooms out of the amber full stop at the end of the headline. ============ */
+.iris-hero{position:relative;background:linear-gradient(180deg,var(--primary-50),#fff)}
+.iris-hero-sticky{position:relative;min-height:calc(100svh - var(--header-h));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.iris-hero.is-iris-ready{height:280svh}
+.iris-hero.is-iris-ready .iris-hero-sticky{position:sticky;top:var(--header-h);height:calc(100svh - var(--header-h))}
+.iris-copy{position:relative;z-index:1;text-align:center;padding:var(--sp-5) var(--sp-3) var(--sp-6);max-width:920px;will-change:opacity,transform}
+.iris-copy .kicker{font-family:var(--font-display);font-size:var(--fs-xs);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary-700)}
+.iris-copy h1{font-size:clamp(2.5rem,7vw,4.25rem);font-weight:800;margin:var(--sp-3) 0 var(--sp-2);letter-spacing:-.02em}
+.iris-copy h1 em{font-style:normal;color:var(--primary-700)}
+.iris-copy .iris-point{display:inline-block;color:var(--accent-500)}
+.iris-copy .lead{font-size:clamp(1rem,2.4vw,1.3125rem);max-width:var(--measure);margin:0 auto}
+.iris-copy .hero-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center;margin-top:var(--sp-4)}
+.iris-copy .hero-note{margin-top:var(--sp-3);font-size:var(--fs-base);color:var(--neutral-500)}
+.iris-copy .hero-note b{color:var(--neutral-700)}
+.iris-scroll-hint{position:absolute;left:50%;bottom:var(--sp-3);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);color:var(--neutral-500);font-size:var(--fs-xs);font-weight:700;letter-spacing:.22em;text-transform:uppercase;z-index:1}
+.iris-scroll-hint .chev{width:20px;height:20px;border-right:2px solid var(--accent-500);border-bottom:2px solid var(--accent-500);transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
+.iris-image-layer{position:absolute;inset:0;z-index:2;clip-path:circle(0px at 50% 50%);will-change:clip-path}
+.iris-photo{width:100%;height:100%;object-fit:cover;object-position:center 35%;will-change:transform}
+.iris-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,78,59,.18) 0%,rgba(6,78,59,.34) 55%,rgba(6,78,59,.78) 100%)}
+.iris-photo-headline{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;text-align:center;color:#fff;font-size:clamp(2.125rem,6vw,4.25rem);font-weight:800;padding:0 var(--sp-3);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.45);opacity:0}
+.iris-photo-headline em{font-style:normal;color:var(--primary-300)}
+.iris-photo-headline .iris-point{color:#F59E0B}
+.iris-outro{position:absolute;left:0;right:0;bottom:0;z-index:3;text-align:center;padding:0 var(--sp-3) var(--sp-5);color:#fff;opacity:0;pointer-events:none}
+.iris-outro p{color:var(--primary-100);font-size:var(--fs-lg);max-width:var(--measure);margin:0 auto var(--sp-3)}
+.iris-outro p b{color:#fff}
+.iris-outro .hero-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center}
+.iris-outro .quiet-link{display:inline-block;margin-top:var(--sp-2);color:var(--primary-100);font-weight:700;font-size:var(--fs-base);text-decoration:underline;text-underline-offset:3px}
+.iris-outro .quiet-link:hover{color:#fff}
+/* No-JS / reduced-motion: a normal full-viewport hero — photo as background, copy + CTAs visible */
+.iris-hero:not(.is-iris-ready) .iris-image-layer{clip-path:none}
+.iris-hero:not(.is-iris-ready) .iris-copy{z-index:3}
+.iris-hero:not(.is-iris-ready) .iris-copy .kicker{color:var(--primary-200)}
+.iris-hero:not(.is-iris-ready) .iris-copy h1{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.iris-hero:not(.is-iris-ready) .iris-copy h1 em{color:var(--primary-300)}
+.iris-hero:not(.is-iris-ready) .iris-copy .lead{color:var(--primary-100)}
+.iris-hero:not(.is-iris-ready) .iris-copy .hero-note{color:var(--primary-100)}
+.iris-hero:not(.is-iris-ready) .iris-copy .hero-note b{color:#fff}
+.iris-hero:not(.is-iris-ready) .iris-scroll-hint{color:var(--primary-100)}
+.iris-hero:not(.is-iris-ready) .iris-photo-headline{display:none}
+.iris-hero:not(.is-iris-ready) .iris-outro{display:none}
 
-/* ============ PROOF STRIP — right after hero, credible numbers, never repeated later ============ */
-.proof{background:var(--primary-900);color:#fff;padding:28px 0}
-.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;text-align:center}
-.proof b{display:block;font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--primary-300)}
-.proof span{font-size:.9rem;color:var(--primary-100)}
+/* ============ Stats — number ticker ============ */
+.stats{background:var(--primary-900);color:#fff;padding:var(--sp-5) 0}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3) var(--sp-2);text-align:center}
+.stat b{display:block;font-family:var(--font-display);font-size:clamp(1.625rem,4.6vw,2.625rem);color:var(--primary-300);line-height:1.1}
+.stat span{font-size:var(--fs-base);color:var(--primary-100);font-weight:600}
+.stats-note{text-align:center;color:var(--primary-200);font-size:var(--fs-xs);margin-top:var(--sp-3)}
 
-/* ============ COLLECTIONS ============ */
-.section-head{max-width:640px;margin-bottom:32px}
-.section-head h2{margin:10px 0 8px}
-.cards{display:grid;gap:20px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.05);transition:transform .2s ease,box-shadow .2s ease}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.card-visual{height:150px;display:flex;align-items:center;justify-content:center}
-.card-visual.men{background:linear-gradient(150deg,var(--primary-700),var(--primary-900))}
-.card-visual.women{background:linear-gradient(150deg,var(--accent-500),var(--accent-700))}
-.card-visual.kids{background:linear-gradient(150deg,var(--primary-400),var(--primary-600))}
-.card-body{padding:20px}
-.card-body h3{margin-bottom:6px}
-.card-body p{font-size:.95rem;margin-bottom:14px}
-.card-body .link{font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:6px}
-.card-body .link svg{transition:transform .2s ease}
-.card-body .link:hover svg{transform:translateX(3px)}
+/* ============ Marquee strip — the page's one marquee ============ */
+.marquee-strip{background:var(--accent-500);overflow:hidden;padding:var(--sp-2) 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
+.marquee-strip:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{color:#fff;font-family:var(--font-display);font-weight:700;font-size:var(--fs-base);letter-spacing:.05em;white-space:nowrap;padding:0 var(--sp-3)}
+.marquee-track .dia{color:var(--accent-700)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ============ NEW ARRIVALS ============ */
+/* ============ Gentle reveal on scroll ============ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ ARC GALLERY (21st.dev #5509) — the page's one animated component.
+   A calm, elegant arc: photos curve away from the centre, centre photo is largest and in focus. ============ */
+.arc-section{padding:var(--sp-6) 0 var(--sp-5);overflow:clip}
+.arc-viewport{position:relative;height:485px;perspective:1200px;overflow:visible;touch-action:pan-y}
+.arc-stage{position:absolute;inset:0}
+.arc-slide{position:absolute;top:0;left:50%;width:min(300px,70vw);margin-left:calc(min(300px,70vw)/-2);cursor:pointer;border:0;background:none;padding:0;text-align:left;will-change:transform,opacity}
+.arc-slide .arc-frame{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);background:var(--neutral-200)}
+.arc-slide .arc-frame img{width:100%;aspect-ratio:1.618/1;object-fit:cover}
+.arc-slide .arc-cap{position:absolute;left:0;right:0;bottom:0;padding:var(--sp-3) var(--sp-2) var(--sp-2);background:linear-gradient(180deg,transparent,rgba(6,78,59,.72));color:#fff}
+.arc-slide .arc-cap h3{color:#fff;font-size:var(--fs-lg)}
+.arc-slide .arc-cap span{font-size:var(--fs-xs);color:var(--primary-100);font-weight:600}
+.arc-slide .arc-cap .arc-cta{font-size:var(--fs-xs);font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.arc-slide .arc-cap .arc-cta:hover{color:var(--primary-100)}
+.arc-slide:focus-visible{outline:3px solid var(--primary-600);outline-offset:4px;border-radius:var(--radius-lg)}
+.arc-nav{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);margin-top:var(--sp-3)}
+.arc-arrow{width:var(--sp-5);height:var(--sp-5);border-radius:50%;border:1.5px solid var(--neutral-300);background:#fff;color:var(--neutral-700);font-size:var(--fs-lg);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.arc-arrow:hover{border-color:var(--primary-700);color:var(--primary-700);background:var(--primary-50)}
+.arc-dots{display:flex;gap:var(--sp-1)}
+.arc-dot{width:var(--sp-2);height:var(--sp-2);border-radius:50%;border:0;background:var(--neutral-300);padding:0;transition:background .2s,transform .2s}
+.arc-dot[aria-current="true"]{background:var(--primary-700);transform:scale(1.25)}
+
+/* ============ New arrivals — clean, calm filterable grid ============ */
 .arrivals{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
-.filter-btn{font-family:var(--font-display);font-weight:600;font-size:.95rem;padding:10px 20px;border-radius:999px;border:2px solid var(--neutral-300);background:#fff;color:var(--neutral-700);transition:all .2s ease}
-.filter-btn:hover{border-color:var(--primary-600);color:var(--primary-700)}
-.filter-btn[aria-pressed="true"]{background:var(--primary-700);border-color:var(--primary-700);color:#fff}
-.products{display:grid;gap:20px}
-.product{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.product-visual{height:170px;display:flex;align-items:center;justify-content:center;position:relative}
-.product-visual svg{width:96px;height:96px}
-.product .badge{position:absolute;top:12px;left:12px;background:var(--accent-100);color:var(--accent-700);font-family:var(--font-display);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
-.product .badge.new{background:var(--primary-700);color:#fff}
-.pv-a{background:linear-gradient(160deg,var(--primary-100),var(--primary-50))}
-.pv-b{background:linear-gradient(160deg,var(--accent-100),#FFF7E6)}
-.pv-c{background:linear-gradient(160deg,var(--neutral-100),var(--neutral-50))}
-.pv-d{background:linear-gradient(160deg,#D1FAE5,#ECFDF5)}
-.product-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
-.product-body .cat{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-700)}
-.product-body h3{margin:6px 0 4px}
-.product-body p{font-size:.92rem;flex:1}
-.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px}
-.price{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--neutral-900)}
-.price small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.08em;color:var(--accent-700)}
-.price-old{font-size:.9rem;color:var(--neutral-400);text-decoration:line-through}
-.enquire-btn{margin-top:14px;width:100%;padding:11px;font-size:.95rem}
-.sample-note{margin-top:22px;font-size:.88rem;color:var(--neutral-500);background:var(--primary-50);border:1px dashed var(--primary-300);border-radius:10px;padding:12px 16px}
+.filters{display:flex;gap:var(--sp-1);flex-wrap:wrap;margin-bottom:var(--sp-4)}
+.filters button{font-family:var(--font-display);font-weight:600;font-size:var(--fs-base);padding:var(--sp-1) var(--sp-2);border-radius:999px;border:1.5px solid var(--neutral-300);background:#fff;color:var(--neutral-700);transition:background .2s,color .2s,border-color .2s}
+.filters button:hover{border-color:var(--primary-700);color:var(--primary-700)}
+.filters button[aria-pressed="true"]{background:var(--primary-700);border-color:var(--primary-700);color:#fff}
+.arrivals-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3)}
+.product-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s ease,transform .2s ease}
+.product-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.product-card .p-media{position:relative;aspect-ratio:1.618/1;background:var(--neutral-100)}
+.product-card .p-media img{width:100%;height:100%;object-fit:cover}
+.product-card .p-media img.contain{object-fit:contain;background:var(--neutral-100)}
+.product-card .p-badge{position:absolute;top:12px;left:12px;background:var(--accent-600);color:#fff;font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.product-card .p-body{padding:var(--sp-2) var(--sp-3) var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-1);flex:1}
+.product-card .p-cat{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-700)}
+.product-card h3{font-size:var(--fs-lg)}
+.product-card .p-line{font-size:var(--fs-base);flex:1}
+.product-card .p-price{display:flex;align-items:baseline;gap:var(--sp-1);margin-top:2px;flex-wrap:wrap}
+.product-card .p-price .now{white-space:nowrap}
+.product-card .p-price .was{white-space:nowrap}
+.product-card .p-price .now{font-family:var(--font-display);font-weight:800;font-size:var(--fs-lg);color:var(--neutral-900)}
+.product-card .p-price .was{font-size:var(--fs-xs);color:var(--neutral-400);text-decoration:line-through}
+.product-card .p-price .sample-tag{font-size:var(--fs-xs);font-weight:800;color:var(--accent-700);background:var(--accent-100);padding:3px 8px;border-radius:999px;letter-spacing:.05em;margin-left:auto}
+.product-card .btn{align-self:flex-start;margin-top:var(--sp-1)}
+.arrivals-count{font-size:var(--fs-xs);color:var(--text-muted);margin-bottom:var(--sp-3)}
+.arrivals-note{font-size:var(--fs-xs);color:var(--neutral-500);margin-top:var(--sp-3)}
+.arrivals-note b{color:var(--neutral-700)}
 
-/* ============ WHY US ============ */
-.features{display:grid;gap:20px}
-.feature{display:flex;gap:16px;align-items:flex-start}
-.feature-icon{flex:none;width:52px;height:52px;border-radius:14px;background:var(--primary-100);display:flex;align-items:center;justify-content:center}
-.feature-icon svg{width:26px;height:26px}
-.feature h3{margin-bottom:4px}
-.feature p{font-size:.95rem}
+/* ============ Bento — Why shop with us ============ */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
+.bento-cell{border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-3);background:#fff;transition:box-shadow .2s ease}
+.bento-cell:hover{box-shadow:var(--shadow-sm)}
+.bento-cell h3{font-size:var(--fs-lg);margin-bottom:var(--sp-1)}
+.bento-cell p{font-size:var(--fs-base)}
+.bento-cell .b-icon{font-size:var(--fs-xl);display:block;margin-bottom:var(--sp-1)}
+.bento-photo{padding:0;overflow:hidden;position:relative;min-height:233px}
+.bento-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.bento-photo .b-photo-cap{position:absolute;left:0;right:0;bottom:0;padding:var(--sp-3) var(--sp-2) var(--sp-2);background:linear-gradient(180deg,transparent,rgba(6,78,59,.72));color:#fff}
+.bento-photo .b-photo-cap h3{color:#fff}
+.bento-photo .b-photo-cap p{color:var(--primary-100);font-size:var(--fs-xs)}
+.bento-big{grid-column:span 2;grid-row:span 2;min-height:377px}
+.bento-wide{grid-column:span 2;min-height:233px}
 
-/* ============ ENQUIRY + CONTACT ============ */
+/* ============ Testimonials — quiet, static grid (no marquee) ============ */
+.reviews{background:#fff;border-top:1px solid var(--border)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
+.review{border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);background:#fff}
+.review .stars{color:var(--accent-500);letter-spacing:2px;font-size:var(--fs-base)}
+.review blockquote{color:var(--neutral-700);font-size:1rem;line-height:1.65;flex:1}
+.review footer{font-size:var(--fs-xs);color:var(--neutral-500)}
+.review footer b{color:var(--neutral-800);display:block;font-size:var(--fs-base)}
+
+/* ============ Enquiry — contact panel + outfit builder + form ============ */
 .enquiry{background:var(--primary-900);color:#fff}
 .enquiry h2{color:#fff}
-.enquiry .eyebrow{color:var(--primary-300)}
 .enquiry p{color:var(--primary-100)}
-.enquiry-grid{display:grid;gap:40px}
-.form-card{background:#fff;color:var(--text);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.form-card h3{margin-bottom:6px}
-.form-card>p{font-size:.93rem;margin-bottom:20px}
-.field{margin-bottom:16px}
-.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px;color:var(--neutral-800)}
-.field label span{color:var(--error-500)}
-.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background:var(--neutral-50);border:2px solid var(--neutral-200);border-radius:10px;padding:12px 14px;transition:border-color .2s ease}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary-600);outline:none;background:#fff}
-.field textarea{min-height:96px;resize:vertical}
-.field .hint{font-size:.85rem;color:var(--neutral-500);margin-top:4px}
-.field-row{display:grid;gap:16px}
-.form-success{display:none;background:var(--success-100);border:1px solid var(--success-500);color:#14532D;border-radius:10px;padding:16px;margin-top:16px;font-weight:600}
-.form-success.show{display:block}
-.contact-list{list-style:none;margin-top:24px;display:grid;gap:18px}
-.contact-list li{display:flex;gap:14px;align-items:flex-start}
-.contact-list .ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
-.contact-list b{display:block;color:#fff;font-family:var(--font-display)}
-.contact-list span{color:var(--primary-100);font-size:.95rem}
-.hours{margin-top:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:18px 20px}
-.hours h3{color:#fff;margin-bottom:8px}
-.hours dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.95rem}
-.hours dt{color:var(--primary-100)}
-.hours dd{color:#fff;text-align:right;font-weight:600}
+.enquiry-grid{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--sp-4);align-items:start}
+.contact-card{position:sticky;top:var(--sp-6)}
+.contact-card h3{color:#fff;font-size:var(--fs-xl);margin-bottom:var(--sp-1)}
+.contact-card p{color:var(--primary-100);margin-bottom:var(--sp-3)}
+.contact-rows{display:grid;gap:var(--sp-2)}
+.contact-row{display:flex;gap:var(--sp-2);align-items:flex-start}
+.contact-row .c-ico{flex:none;width:var(--sp-4);height:var(--sp-4);border-radius:var(--sp-2);background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:var(--fs-lg)}
+.contact-row h4{font-family:var(--font-display);font-size:var(--fs-base);color:#fff}
+.contact-row p{color:var(--primary-100);font-size:var(--fs-base);margin:0}
+.contact-row p b{color:#fff}
+.form-card{background:#fff;color:var(--text);border-radius:var(--radius-lg);padding:var(--sp-3);box-shadow:var(--shadow-lg)}
+.form-card h3{font-size:var(--fs-xl);margin-bottom:var(--sp-1)}
+.form-card p{color:var(--text-muted)}
+.builder-title{font-family:var(--font-display);font-weight:700;font-size:var(--fs-lg);margin:var(--sp-3) 0 var(--sp-2);color:var(--neutral-900)}
+.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-1)}
+.builder-item{display:flex;align-items:center;gap:var(--sp-1);border:1.5px solid var(--border);border-radius:var(--sp-1);padding:var(--sp-1) var(--sp-2);font-size:var(--fs-base);cursor:pointer;transition:border-color .15s,background .15s;color:var(--neutral-700)}
+.builder-item:hover{border-color:var(--primary-400)}
+.builder-item:has(input:checked){border-color:var(--primary-700);background:var(--primary-50)}
+.builder-item input{accent-color:var(--primary-700);width:var(--sp-3);height:var(--sp-3);flex:none}
+.builder-item .b-name{flex:1;font-weight:600;color:var(--neutral-800)}
+.builder-item .b-price{font-weight:700;color:var(--neutral-700);white-space:nowrap}
+.builder-total{margin-top:var(--sp-2);border-top:1px dashed var(--neutral-300);padding-top:var(--sp-2);display:grid;gap:var(--sp-1);font-size:var(--fs-base)}
+.builder-total .row{display:flex;justify-content:space-between;color:var(--neutral-600)}
+.builder-total .row b{color:var(--neutral-900)}
+.builder-total .row.saving{color:var(--success-700)}
+.builder-total .row.grand{font-size:var(--fs-lg)}
+.builder-total .row.grand b{font-family:var(--font-display)}
+.builder-total .s-note{font-size:var(--fs-xs);color:var(--neutral-500)}
+.form-field{margin-top:var(--sp-2)}
+.form-field label{display:block;font-weight:700;font-size:var(--fs-base);margin-bottom:var(--sp-1);color:var(--neutral-800)}
+.form-field input,.form-field select,.form-field textarea{width:100%;font:inherit;color:var(--text);border:1.5px solid var(--neutral-300);border-radius:var(--sp-1);padding:var(--sp-2) var(--sp-2);background:#fff}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--primary-700);box-shadow:0 0 0 3px var(--primary-100)}
+.form-field textarea{min-height:var(--sp-6);resize:vertical}
+.form-field input[aria-invalid="true"],.form-field select[aria-invalid="true"],.form-field textarea[aria-invalid="true"]{border-color:var(--error-500)}
+.form-err{color:var(--error-700);font-size:var(--fs-xs);font-weight:600;margin-top:var(--sp-1)}
+.form-hint{font-size:var(--fs-xs);color:var(--neutral-500);margin-top:var(--sp-1)}
+.form-submit{margin-top:var(--sp-3);width:100%}
+.form-success{background:var(--success-100);border:1.5px solid var(--success-500);color:var(--success-700);border-radius:var(--sp-2);padding:var(--sp-2) var(--sp-3);margin-top:var(--sp-3)}
+.form-success b{display:block;font-family:var(--font-display);margin-bottom:4px}
 
-/* ============ FOOTER ============ */
-footer{background:var(--neutral-900);color:var(--neutral-300);padding:40px 0 28px}
-.footer-grid{display:grid;gap:28px}
-footer .logo{color:#fff}
-footer .logo small{color:var(--neutral-400)}
-footer h4{font-family:var(--font-display);color:#fff;font-size:.95rem;margin-bottom:12px}
-footer ul{list-style:none;display:grid;gap:8px;font-size:.95rem}
-footer a{color:var(--neutral-300)}
-footer a:hover{color:var(--primary-300);text-decoration:none}
-.footer-bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--neutral-800);font-size:.85rem;color:var(--neutral-400);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.footer-bottom p{color:var(--neutral-400)}
+/* ============ Final CTA + footer ============ */
+.final-cta{background:linear-gradient(180deg,var(--primary-50),#fff);text-align:center;padding:var(--sp-6) var(--sp-3)}
+.final-cta h2{margin-bottom:var(--sp-2)}
+.final-cta p{max-width:var(--measure);margin:0 auto var(--sp-3)}
+.final-cta .hero-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center}
+.site-footer{background:var(--primary-900);color:var(--primary-100);padding:var(--sp-5) 0 var(--sp-3)}
+.footer-grid{display:grid;grid-template-columns:1.618fr 1fr 1fr;gap:var(--sp-4)}
+.site-footer h3{color:#fff;margin-bottom:var(--sp-2)}
+.site-footer a{color:var(--primary-100)}
+.site-footer a:hover{color:#fff}
+.footer-logo{font-family:var(--font-display);font-weight:800;font-size:var(--fs-xl);color:#fff;display:flex;align-items:center;gap:var(--sp-1);margin-bottom:var(--sp-2)}
+.footer-logo .u-stitch{position:relative;color:var(--primary-300)}
+.footer-logo .u-stitch::after{content:"";position:absolute;left:-2px;right:-2px;bottom:2px;border-bottom:3px dashed var(--accent-500)}
+.site-footer p{color:var(--primary-100);font-size:var(--fs-base)}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px;font-size:var(--fs-base)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:var(--sp-4);padding-top:var(--sp-3);font-size:var(--fs-xs);color:var(--primary-200);display:flex;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
 
-/* ============ RESPONSIVE ============ */
-@media (max-width:640px){
-  nav.main-nav{display:none}
-  .header-cta .btn span{display:none}
-  .header-cta .btn{padding:10px 12px}
+/* ============ Sticky mobile CTA ============ */
+.mobile-cta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid var(--border);padding:var(--sp-1) var(--sp-2) calc(var(--sp-1) + env(safe-area-inset-bottom));gap:var(--sp-1)}
+.mobile-cta .btn{flex:1;padding:var(--sp-1) var(--sp-2);font-size:var(--fs-base)}
+
+/* ============ Responsive ============ */
+@media (min-width:760px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:900px){
+  .arrivals-grid{grid-template-columns:repeat(2,1fr)}
+  .reviews-grid{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bento-big{grid-column:span 2;grid-row:span 2;min-height:377px}
+  .bento-wide{grid-column:span 2}
+  .enquiry-grid{grid-template-columns:1fr}
+  .contact-card{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
 }
-@media (min-width:640px){
-  .cards{grid-template-columns:repeat(3,1fr)}
-  .products{grid-template-columns:repeat(2,1fr)}
-  .features{grid-template-columns:repeat(3,1fr)}
-  .field-row{grid-template-columns:1fr 1fr}
-  .proof-grid{grid-template-columns:repeat(4,1fr)}
-  .footer-grid{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:900px){
+  .nav,.header-cta{display:none}
+  .nav-toggle{display:block}
+  .section{padding:var(--sp-5) 0}
+  .arc-viewport{height:377px}
+  .mobile-cta{display:flex}
+  body{padding-bottom:var(--sp-5)}
 }
-@media (min-width:900px){
-  .hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}
-  .hero h1{font-size:3.1rem}
-  .enquiry-grid{grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
-  section{padding:72px 0}
-}
-@media (min-width:1024px){
-  .products{grid-template-columns:repeat(4,1fr)}
+@media (max-width:560px){
+  .logo{font-size:var(--fs-lg);gap:var(--sp-1)}
+  .logo small{display:none}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%;flex:none}
+  .arrivals-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .bento-big,.bento-wide{grid-column:span 1;min-height:233px}
+  .builder-grid{grid-template-columns:1fr}
+  .form-card{padding:var(--sp-3)}
+  .footer-grid{grid-template-columns:1fr}
+  .arc-viewport{height:377px}
+  .iris-copy .hero-actions{flex-direction:column;align-items:stretch}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="demo-bar"><b>Demo website</b> — all prices shown are samples. Urban Threads Boutique, Janakpur.</div>
 
-<div class="demo-bar"><strong>Demo website</strong> — Urban Threads Boutique is a fictional sample store. All prices, phone numbers and details on this page are <strong>samples only</strong>.</div>
-
-<header>
-  <div class="header-inner">
-    <a class="logo" href="#top" aria-label="Urban Threads Boutique — home">
-      <span aria-hidden="true"><span class="u-stitch">U</span>RBAN&nbsp;THREADS</span>
-      <small>BOUTIQUE · JANAKPUR</small>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#collections">Collections</a>
-      <a href="#arrivals">New Arrivals</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Urban Threads Boutique — home"><span><span class="u-stitch">U</span>RBAN THREADS<small>BOUTIQUE · JANAKPUR</small></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#collection">Collection</a>
+      <a href="#new">New Arrivals</a>
       <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="#enquiry">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span>Order Enquiry</span>
-    </a>
+    <a class="btn btn-primary btn-sm header-cta" href="#enquiry">Send Enquiry</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#collection">Collection</a>
+    <a href="#new">New Arrivals</a>
+    <a href="#why">Why Us</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="#enquiry">Send Enquiry</a>
+  </nav>
 </header>
 
-<main id="top">
-
-  <!-- HERO: one focal point — headline is the offer, one big visual on the right -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero-grid">
-      <div>
-        <p class="eyebrow">Men · Women · Kids — Janakpur</p>
-        <h1 id="hero-title">Fresh styles for the <em>whole family</em>, in one shop.
-          <span class="price-line">New arrivals from NPR 999 — sample price</span>
-        </h1>
-        <p class="lead">Urban Threads Boutique brings everyday wear, festive outfits and kids' fashion to Janakpur — good fabrics, honest prices, and sizes for everyone. See what's new, then send an order enquiry in under a minute.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#arrivals">Browse New Arrivals
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-outline" href="#collections">Shop by Collection</a>
-        </div>
-        <p class="hero-note"><strong>No online payment needed.</strong> Enquire on the form below and the shop confirms size and availability.</p>
+<main id="main">
+<!-- HERO — scroll-driven iris: the boutique photo blooms out of the amber full stop -->
+<section class="iris-hero" id="top" aria-label="Welcome to Urban Threads Boutique">
+  <div class="iris-hero-sticky" id="irisSticky">
+    <div class="iris-copy" id="irisCopy">
+      <span class="kicker">Janakpur · Since 2019</span>
+      <h1>Fashion for the <em>whole family</em><span class="iris-point" id="irisDot">.</span></h1>
+      <p class="lead">Men's, women's and kids' clothing under one roof — honest prices, sizes XS–XXL, and staff who actually help you choose.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#new">See new arrivals <span class="arr">→</span></a>
+        <a class="btn btn-outline" href="#collection">Browse the collection</a>
       </div>
-      <figure class="hero-visual">
-        <svg viewBox="0 0 520 340" role="img" aria-label="Illustration of a clothes rail with a shirt, a dress and a kids' outfit hanging on it">
-          <defs>
-            <linearGradient id="railBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#D1FAE5"/><stop offset="1" stop-color="#ECFDF5"/>
-            </linearGradient>
-          </defs>
-          <rect x="8" y="8" width="504" height="324" rx="18" fill="url(#railBg)"/>
-          <!-- rail -->
-          <rect x="60" y="52" width="400" height="8" rx="4" fill="#065F46"/>
-          <circle cx="60" cy="56" r="10" fill="#047857"/><circle cx="460" cy="56" r="10" fill="#047857"/>
-          <!-- hanger + shirt (men) -->
-          <g>
-            <path d="M150 60 v14 a10 10 0 0 0 20 0 v-14" fill="none" stroke="#334155" stroke-width="4"/>
-            <path d="M120 108 L160 84 L200 108 L214 96 L236 122 L222 138 L214 132 L214 236 a8 8 0 0 1 -8 8 h-84 a8 8 0 0 1 -8 -8 v-104 l-8 6 -14 -16 22 -12 z" fill="#059669"/>
-            <path d="M160 84 L160 244" stroke="#047857" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>
-            <circle cx="160" cy="120" r="4" fill="#ECFDF5"/><circle cx="160" cy="152" r="4" fill="#ECFDF5"/><circle cx="160" cy="184" r="4" fill="#ECFDF5"/>
-          </g>
-          <!-- hanger + dress (women) -->
-          <g>
-            <path d="M260 60 v14 a10 10 0 0 0 20 0 v-14" fill="none" stroke="#334155" stroke-width="4"/>
-            <path d="M250 96 L270 84 L290 96 L300 92 L312 108 L296 122 L292 118 L300 210 a10 10 0 0 1 -10 10 h-40 a10 10 0 0 1 -10 -10 l8 -92 -4 4 -16 -14 12 -16 z" fill="#D97706"/>
-            <path d="M252 128 h56" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="270" cy="160" r="5" fill="#FEF3C7"/><circle cx="270" cy="186" r="5" fill="#FEF3C7"/>
-          </g>
-          <!-- hanger + kids outfit -->
-          <g>
-            <path d="M370 60 v14 a10 10 0 0 0 20 0 v-14" fill="none" stroke="#334155" stroke-width="4"/>
-            <path d="M356 100 L380 86 L404 100 L420 92 L432 110 L420 122 L414 118 L414 172 a8 8 0 0 1 -8 8 h-52 a8 8 0 0 1 -8 -8 v-54 l-6 4 -12 -12 16 -8 z" fill="#10B981"/>
-            <path d="M366 140 h28" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="380" cy="112" r="4" fill="#ECFDF5"/><circle cx="380" cy="128" r="4" fill="#ECFDF5"/>
-            <rect x="352" y="196" width="56" height="34" rx="8" fill="#065F46"/>
-            <path d="M362 213 h36" stroke="#A7F3D0" stroke-width="4" stroke-linecap="round"/>
-          </g>
-          <!-- floor line + thread spool -->
-          <line x1="60" y1="300" x2="460" y2="300" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
-          <g transform="translate(452 268)">
-            <rect x="0" y="0" width="26" height="30" rx="5" fill="#B45309"/>
-            <path d="M4 8 h18 M4 15 h18 M4 22 h18" stroke="#FEF3C7" stroke-width="2"/>
-          </g>
-        </svg>
-        <figcaption>Men · Women · Kids — <span>new styles every week</span></figcaption>
-      </figure>
+      <p class="hero-note">New arrivals from <b>NPR 999</b> (sample) · Walk in, try on, decide at home.</p>
     </div>
-  </section>
+    <div class="iris-image-layer" id="irisLayer" aria-hidden="true">
+      <img class="iris-photo" id="irisPhoto" src="img/hero.jpg" alt="" fetchpriority="high" decoding="async">
+      <div class="iris-shade" aria-hidden="true"></div>
+      <h2 class="iris-photo-headline" id="irisHeadline">Fashion for the <em>whole family</em><span class="iris-point">.</span></h2>
+    </div>
+    <div class="iris-outro" id="irisOutro">
+      <p>Come in for a look — the rails are full, the fitting room is free, and <b>there is no pressure to buy.</b></p>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="#new">See what's new <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#enquiry">Ask about a piece</a>
+      </div>
+      <a class="quiet-link" href="#collection">Or browse the collection first ↓</a>
+    </div>
+    <div class="iris-scroll-hint" id="irisHint" aria-hidden="true"><span>Scroll</span><span class="chev"></span></div>
+  </div>
+</section>
 
-  <!-- PROOF STRIP: credible averages, stated once -->
-  <div class="proof" aria-label="Store at a glance">
-    <div class="container proof-grid">
-      <div><b>500+</b><span>styles in store</span></div>
-      <div><b>3</b><span>collections — men, women, kids</span></div>
-      <div><b>XS – XXL</b><span>sizes in most styles</span></div>
-      <div><b>7 days</b><span>open every week</span></div>
+<!-- STATS -->
+<section class="stats" aria-label="Boutique in numbers">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b><span class="tick" data-target="500" data-suffix="+">0</span></b><span>happy customers every month</span></div>
+      <div class="stat"><b><span class="tick" data-target="3" data-suffix="">0</span></b><span>sections — men, women &amp; kids</span></div>
+      <div class="stat"><b><span class="tick" data-target="7" data-suffix="">0</span></b><span>days a week, walk-ins welcome</span></div>
+      <div class="stat"><b>XS–XXL</b><span>sizes on most styles</span></div>
+    </div>
+    <p class="stats-note">Figures as stated by the boutique. Sample prices on this demo site.</p>
+  </div>
+</section>
+
+<!-- MARQUEE — the page's one marquee -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>New arrivals every week</span><span class="dia">◆</span><span>Men · Women · Kids</span><span class="dia">◆</span><span>Sizes XS–XXL</span><span class="dia">◆</span><span>Try before you buy</span><span class="dia">◆</span><span>Janakpur</span><span class="dia">◆</span>
+  </div>
+</div>
+
+<!-- COLLECTION — Arc Gallery, the page's one animated component -->
+<section class="section arc-section" id="collection" aria-label="The collection">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The Collection</span>
+      <h2>Three rails, one roof</h2>
+      <p>Drag, tap or use the arrows — the rail curves around you. Pick a section to see its newest pieces.</p>
     </div>
   </div>
+  <div class="arc-viewport" id="arcViewport" role="region" aria-label="Collection gallery — drag or use the arrow buttons to move along the arc">
+    <div class="arc-stage" id="arcStage">
+      <button type="button" class="arc-slide" data-index="0" data-filter="men">
+        <span class="arc-frame"><img src="img/men.jpg" alt="Men's rail — white and olive shirts with cream kurtas against an emerald wall" decoding="async" draggable="false">
+        <span class="arc-cap"><h3>Men</h3><span>Shirts, kurtas &amp; smart casual</span><br><span class="arc-cta">Shop men's new arrivals →</span></span></span>
+      </button>
+      <button type="button" class="arc-slide" data-index="1" data-filter="women">
+        <span class="arc-frame"><img src="img/women.jpg" alt="Women's rail — cream dresses, floral kurthas and a maroon chiffon saree on a brass rail" decoding="async" draggable="false">
+        <span class="arc-cap"><h3>Women</h3><span>Kurthas, sarees &amp; dresses</span><br><span class="arc-cta">Shop women's new arrivals →</span></span></span>
+      </button>
+      <button type="button" class="arc-slide" data-index="2" data-filter="kids">
+        <span class="arc-frame"><img src="img/kids.jpg" alt="Kids' rail — pink, lavender and yellow frocks with embroidered boys' kurtas" decoding="async" draggable="false">
+        <span class="arc-cap"><h3>Kids</h3><span>Frocks, kurtas &amp; everyday wear</span><br><span class="arc-cta">Shop kids' new arrivals →</span></span></span>
+      </button>
+      <button type="button" class="arc-slide" data-index="3" data-filter="all">
+        <span class="arc-frame"><img src="img/hero.jpg" alt="Inside the boutique — three clothing rails, a round mirror and a mountain view through the windows" decoding="async" draggable="false">
+        <span class="arc-cap"><h3>The Boutique</h3><span>Come in, look around, try things on</span><br><span class="arc-cta">See all new arrivals →</span></span></span>
+      </button>
+      <button type="button" class="arc-slide" data-index="4" data-filter="all">
+        <span class="arc-frame"><img src="img/knitwear.jpg" alt="Folded knitwear — emerald, cream, amber and grey sweaters in a neat stack" decoding="async" draggable="false">
+        <span class="arc-cap"><h3>Knitwear</h3><span>Warm layers for cool evenings</span><br><span class="arc-cta">See all new arrivals →</span></span></span>
+      </button>
+      <button type="button" class="arc-slide" data-index="5" data-filter="women">
+        <span class="arc-frame"><img src="img/mirror.jpg" alt="A customer trying an emerald dress in front of the arched fitting-room mirror" decoding="async" draggable="false">
+        <span class="arc-cap"><h3>The Fitting Room</h3><span>Try before you buy — always</span><br><span class="arc-cta">Shop women's new arrivals →</span></span></span>
+      </button>
+    </div>
+  </div>
+  <div class="arc-nav reveal">
+    <button type="button" class="arc-arrow" id="arcPrev" aria-label="Previous photo">←</button>
+    <div class="arc-dots" id="arcDots" role="tablist" aria-label="Choose a photo"></div>
+    <button type="button" class="arc-arrow" id="arcNext" aria-label="Next photo">→</button>
+  </div>
+</section>
 
-  <!-- COLLECTIONS -->
-  <section id="collections" aria-labelledby="collections-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Collections</p>
-        <h2 id="collections-title">Three collections, one roof</h2>
-        <p>Pick a collection to see what's new in it. Every style is available to try in store before you order.</p>
+<!-- NEW ARRIVALS — clean filterable grid -->
+<section class="section arrivals" id="new" aria-label="New arrivals">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">New Arrivals</span>
+      <h2>Fresh on the rails this week</h2>
+      <p>Every piece below is in store now, with its sample price shown. Tap <b>Enquire</b> on any piece to ask about size or availability.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter new arrivals by category">
+      <button type="button" data-filter="all" aria-pressed="true">All <span class="count">(8)</span></button>
+      <button type="button" data-filter="men" aria-pressed="false">Men <span class="count">(3)</span></button>
+      <button type="button" data-filter="women" aria-pressed="false">Women <span class="count">(3)</span></button>
+      <button type="button" data-filter="kids" aria-pressed="false">Kids <span class="count">(2)</span></button>
+    </div>
+    <p class="arrivals-count" id="arrivalsCount" aria-live="polite">Showing 8 of 8 pieces</p>
+    <div class="arrivals-grid" id="arrivalsGrid">
+      <article class="product-card reveal" data-cat="men">
+        <div class="p-media"><img class="contain" src="img/product-shirt.jpg" alt="White cotton shirt on a hanger against a pale wall" loading="lazy" decoding="async"></div>
+        <div class="p-body">
+          <span class="p-cat">Men</span>
+          <h3>Everyday Cotton Shirt — White</h3>
+          <p class="p-line">Crisp cotton, regular fit, made for daily wear.</p>
+          <div class="p-price"><span class="now">NPR 1,499</span><span class="was">NPR 1,999</span><span class="sample-tag">SAMPLE</span></div>
+          <button type="button" class="btn btn-outline btn-sm enquire-btn" data-item="Everyday Cotton Shirt — White">Enquire</button>
+        </div>
+      </article>
+      <article class="product-card reveal" data-cat="women">
+        <div class="p-media"><img class="contain" src="img/product-kurtha.jpg" alt="Floral kurtha set laid flat with matching pants and dupatta" loading="lazy" decoding="async"></div>
+        <div class="p-body">
+          <span class="p-cat">Women</span>
+          <h3>Floral Kurtha Set</h3>
+          <p class="p-line">Soft cotton kurtha with pants and dupatta.</p>
+          <div class="p-price"><span class="now">NPR 2,499</span><span class="was">NPR 2,999</span><span class="sample-tag">SAMPLE</span></div>
+          <button type="button" class="btn btn-outline btn-sm enquire-btn" data-item="Floral Kurtha Set">Enquire</button>
+        </div>
+      </article>
+      <article class="product-card reveal" data-cat="kids">
+        <div class="p-media"><img class="contain" src="img/product-frock.jpg" alt="Pink kids' frock with daisy embroidery on a hanger" loading="lazy" decoding="async"></div>
+        <div class="p-body">
+          <span class="p-cat">Kids</span>
+          <h3>Daisy Frock — Pink</h3>
+          <p class="p-line">Daisy embroidery, soft lining, ages 3–8.</p>
+          <div class="p-price"><span class="now">NPR 999</span><span class="was">NPR 1,299</span><span class="sample-tag">SAMPLE</span></div>
+          <button type="button" class="btn btn-outline btn-sm enquire-btn" data-item="Daisy Frock — Pink">Enquire</button>
+        </div>
+      </article>
+      <article class="product-card reveal" data-cat="men">
+        <div class="p-media"><img class="contain" src="img/product-denim.jpg" alt="Blue denim jacket on a hanger" loading="lazy" decoding="async"></div>
+        <div class="p-body">
+          <span class="p-cat">Men</span>
+          <h3>Everyday Denim Jacket</h3>
+          <p class="p-line">Classic blue denim, works over anything.</p>
+          <div class="p-price"><span class="now">NPR 2,999</span><span class="was">NPR 3,499</span><span class="sample-tag">SAMPLE</span></div>
+          <button type="button" class="btn btn-outline btn-sm enquire-btn" data-item="Everyday Denim Jacket">Enquire</button>
+        </div>
+      </article>
+      <article class="product-card reveal" data-cat="women">
+        <div class="p-media"><span class="p-badge">Featured</span><img src="img/product-saree.jpg" alt="Maroon chiffon saree with a delicate border" loading="lazy" decoding="async"></div>
+        <div class="p-body">
+          <span class="p-cat">Women</span>
+          <h3>Chiffon Saree — Maroon</h3>
+          <p class="p-line">Light chiffon, soft drape, for weddings &amp; festivals.</p>
+          <div class="p-price"><span class="now">NPR 4,499</span><span class="was">NPR 5,499</span><span class="sample-tag">SAMPLE</span></div>
+          <button type="button" class="btn btn-outline btn-sm enquire-btn" data-item="Chiffon Saree — Maroon">Enquire</button>
+        </div>
+      </article>
+      <article class="product-card reveal" data-cat="men">
+        <div class="p-media"><img src="img/product-kurta.jpg" alt="Cream men's kurtas hanging on a rail" loading="lazy" decoding="async"></div>
+        <div class="p-body">
+          <span class="p-cat">Men</span>
+          <h3>Festive Kurta — Cream</h3>
+          <p class="p-line">Clean cream kurta for festivals and family days.</p>
+          <div class="p-price"><span class="now">NPR 1,999</span><span class="was">NPR 2,499</span><span class="sample-tag">SAMPLE</span></div>
+          <button type="button" class="btn btn-outline btn-sm enquire-btn" data-item="Festive Kurta — Cream">Enquire</button>
+        </div>
+      </article>
+      <article class="product-card reveal" data-cat="kids">
+        <div class="p-media"><img src="img/product-festive-set.jpg" alt="Embroidered boys' festive kurtas in cream and gold" loading="lazy" decoding="async"></div>
+        <div class="p-body">
+          <span class="p-cat">Kids</span>
+          <h3>Festive Kurta Set — Boys</h3>
+          <p class="p-line">Embroidered kurta set, ages 4–10.</p>
+          <div class="p-price"><span class="now">NPR 1,799</span><span class="was">NPR 2,199</span><span class="sample-tag">SAMPLE</span></div>
+          <button type="button" class="btn btn-outline btn-sm enquire-btn" data-item="Festive Kurta Set — Boys">Enquire</button>
+        </div>
+      </article>
+      <article class="product-card reveal" data-cat="women">
+        <div class="p-media"><img src="img/product-dress.jpg" alt="Cream flutter dresses hanging on a rail" loading="lazy" decoding="async"></div>
+        <div class="p-body">
+          <span class="p-cat">Women</span>
+          <h3>Flutter Dress — Cream</h3>
+          <p class="p-line">Light, easy dress for warm Janakpur days.</p>
+          <div class="p-price"><span class="now">NPR 2,199</span><span class="was">NPR 2,699</span><span class="sample-tag">SAMPLE</span></div>
+          <button type="button" class="btn btn-outline btn-sm enquire-btn" data-item="Flutter Dress — Cream">Enquire</button>
+        </div>
+      </article>
+    </div>
+    <p class="arrivals-note">All prices on this page are <b>samples</b> for the demo — the shop confirms the real price in store or on call. Sizes XS–XXL on most styles, while stock lasts.</p>
+  </div>
+</section>
+
+<!-- WHY US — bento -->
+<section class="section" id="why" aria-label="Why shop with us">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Urban Threads</span>
+      <h2>A quiet shop that gets it right</h2>
+      <p>No loud sales talk. Just good clothes, honest prices, and time to decide.</p>
+    </div>
+    <div class="bento">
+      <div class="bento-cell bento-photo bento-big reveal">
+        <img src="img/mirror.jpg" alt="A customer trying an emerald dress in front of the arched fitting-room mirror" loading="lazy" decoding="async">
+        <div class="b-photo-cap"><h3>Try before you buy</h3><p>A proper fitting room, good light, and no rush.</p></div>
       </div>
-      <div class="cards">
-        <article class="card">
-          <div class="card-visual men" aria-hidden="true">
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#ECFDF5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-          </div>
-          <div class="card-body">
-            <h3>Men</h3>
-            <p>Shirts, kurtas, trousers, jackets and everyday tees — smart and casual, in sizes S to XXL.</p>
-            <a class="link" href="#arrivals" data-filter-link="men">Shop men's new arrivals
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-visual women" aria-hidden="true">
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFF7E6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 1.5-3 2.5-4 4l-2 3 3 1-2 9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l-2-9 3-1-2-3c-1-1.5-2.5-2.5-4-4z"/><path d="M8 15h8"/></svg>
-          </div>
-          <div class="card-body">
-            <h3>Women</h3>
-            <p>Kurtha sets, sarees, dresses and daily wear — festive colours and comfortable fabrics, XS to XXL.</p>
-            <a class="link" href="#arrivals" data-filter-link="women">Shop women's new arrivals
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-visual kids" aria-hidden="true">
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#ECFDF5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 1 6 0v1h2a2 2 0 0 1 2 2v1H5V7a2 2 0 0 1 2-2h2V4z"/><path d="M5 8v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M9 12v3M15 12v3"/></svg>
-          </div>
-          <div class="card-body">
-            <h3>Kids</h3>
-            <p>Playful, soft and easy to wash — frocks, sets and festive outfits for ages 2 to 12.</p>
-            <a class="link" href="#arrivals" data-filter-link="kids">Shop kids' new arrivals
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-        </article>
+      <div class="bento-cell reveal">
+        <span class="b-icon" aria-hidden="true">👨‍👩‍👧</span>
+        <h3>One stop for the family</h3>
+        <p>Men, women and kids — shop for everyone in a single visit.</p>
+      </div>
+      <div class="bento-cell reveal">
+        <span class="b-icon" aria-hidden="true">🏷️</span>
+        <h3>Honest prices</h3>
+        <p>Clear tags, no haggling theatre. What you see is what you pay.</p>
+      </div>
+      <div class="bento-cell bento-photo bento-wide reveal">
+        <img src="img/knitwear.jpg" alt="Folded knitwear — emerald, cream, amber and grey sweaters in a neat stack" loading="lazy" decoding="async">
+        <div class="b-photo-cap"><h3>New stock every week</h3><p>Fresh arrivals land on the rails weekly — sizes XS–XXL.</p></div>
+      </div>
+      <div class="bento-cell reveal">
+        <span class="b-icon" aria-hidden="true">🧵</span>
+        <h3>Fabrics that last</h3>
+        <p>Cotton, chiffon and knits chosen to survive daily wear and many washes.</p>
+      </div>
+      <div class="bento-cell reveal">
+        <span class="b-icon" aria-hidden="true">📍</span>
+        <h3>Right in Janakpur</h3>
+        <p>Easy to reach, easy to pop in. Walk-ins welcome, seven days a week.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- NEW ARRIVALS -->
-  <section id="arrivals" class="arrivals" aria-labelledby="arrivals-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">New Arrivals</p>
-        <h2 id="arrivals-title">Fresh this week</h2>
-        <p>Our newest styles, just in. Filter by collection, then enquire about any piece — the shop confirms size and availability.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filter new arrivals by collection">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-btn" type="button" data-filter="men" aria-pressed="false">Men</button>
-        <button class="filter-btn" type="button" data-filter="women" aria-pressed="false">Women</button>
-        <button class="filter-btn" type="button" data-filter="kids" aria-pressed="false">Kids</button>
-      </div>
-      <div class="products" id="product-grid">
-
-        <article class="product" data-category="men">
-          <div class="product-visual pv-a">
-            <span class="badge new">New</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-          </div>
-          <div class="product-body">
-            <span class="cat">Men · Shirts</span>
-            <h3>Classic Cotton Shirt</h3>
-            <p>Breathable cotton, regular fit, in white, sky and olive. Easy for office or everyday wear.</p>
-            <div class="price-row"><span class="price">NPR 1,499<small>SAMPLE PRICE</small></span><span class="price-old">NPR 1,899</span></div>
-            <button class="btn btn-outline enquire-btn" type="button" data-enquire="Classic Cotton Shirt">Enquire to Order</button>
-          </div>
-        </article>
-
-        <article class="product" data-category="women">
-          <div class="product-visual pv-b">
-            <span class="badge new">New</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-1.5 1.5-3 2.5-4 4l-2 3 3 1-2 9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l-2-9 3-1-2-3c-1-1.5-2.5-2.5-4-4z"/><path d="M8 15h8"/></svg>
-          </div>
-          <div class="product-body">
-            <span class="cat">Women · Kurtha Set</span>
-            <h3>Floral Kurtha Set</h3>
-            <p>Printed kurtha with straight pants and a light dupatta. Comfortable all-day festive wear.</p>
-            <div class="price-row"><span class="price">NPR 2,999<small>SAMPLE PRICE</small></span><span class="price-old">NPR 3,499</span></div>
-            <button class="btn btn-outline enquire-btn" type="button" data-enquire="Floral Kurtha Set">Enquire to Order</button>
-          </div>
-        </article>
-
-        <article class="product" data-category="kids">
-          <div class="product-visual pv-c">
-            <span class="badge">Bestseller</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v1h2a2 2 0 0 1 2 2v1H5V7a2 2 0 0 1 2-2h2V4z"/><path d="M5 8v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M9 12v3M15 12v3"/></svg>
-          </div>
-          <div class="product-body">
-            <span class="cat">Kids · Frock</span>
-            <h3>Twirl Frock — Ages 4–8</h3>
-            <p>Soft cotton frock with a full twirl skirt. Machine washable, gentle on skin.</p>
-            <div class="price-row"><span class="price">NPR 999<small>SAMPLE PRICE</small></span><span class="price-old">NPR 1,299</span></div>
-            <button class="btn btn-outline enquire-btn" type="button" data-enquire="Twirl Frock — Ages 4–8">Enquire to Order</button>
-          </div>
-        </article>
-
-        <article class="product" data-category="men">
-          <div class="product-visual pv-d">
-            <span class="badge">Bestseller</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><path d="M4 7h16v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-4 0 2 2 0 0 1-2 2 2 2 0 0 1-2-2V7z"/><path d="M6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/></svg>
-          </div>
-          <div class="product-body">
-            <span class="cat">Men · Jackets</span>
-            <h3>Everyday Denim Jacket</h3>
-            <p>Classic-fit denim jacket with two chest pockets. Layers over anything, all year round.</p>
-            <div class="price-row"><span class="price">NPR 3,499<small>SAMPLE PRICE</small></span><span class="price-old">NPR 3,999</span></div>
-            <button class="btn btn-outline enquire-btn" type="button" data-enquire="Everyday Denim Jacket">Enquire to Order</button>
-          </div>
-        </article>
-
-        <article class="product" data-category="women">
-          <div class="product-visual pv-a">
-            <span class="badge new">New</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-1.5 1.5-3 2.5-4 4l-2 3 3 1-2 9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l-2-9 3-1-2-3c-1-1.5-2.5-2.5-4-4z"/><path d="M8 15h8"/></svg>
-          </div>
-          <div class="product-body">
-            <span class="cat">Women · Saree</span>
-            <h3>Chiffon Saree — Maroon</h3>
-            <p>Lightweight chiffon with a simple border and matching blouse piece. Drapes easily.</p>
-            <div class="price-row"><span class="price">NPR 4,499<small>SAMPLE PRICE</small></span><span class="price-old">NPR 5,299</span></div>
-            <button class="btn btn-outline enquire-btn" type="button" data-enquire="Chiffon Saree — Maroon">Enquire to Order</button>
-          </div>
-        </article>
-
-        <article class="product" data-category="kids">
-          <div class="product-visual pv-b">
-            <span class="badge new">New</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 1 6 0v1h2a2 2 0 0 1 2 2v1H5V7a2 2 0 0 1 2-2h2V4z"/><path d="M5 8v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M9 12v3M15 12v3"/></svg>
-          </div>
-          <div class="product-body">
-            <span class="cat">Kids · Set</span>
-            <h3>Boys' Festive Set</h3>
-            <p>Kurta + waistcoat set for weddings and festivals. Soft lining, no itch.</p>
-            <div class="price-row"><span class="price">NPR 1,999<small>SAMPLE PRICE</small></span><span class="price-old">NPR 2,499</span></div>
-            <button class="btn btn-outline enquire-btn" type="button" data-enquire="Boys' Festive Set">Enquire to Order</button>
-          </div>
-        </article>
-
-        <article class="product" data-category="men">
-          <div class="product-visual pv-c">
-            <span class="badge">New</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-          </div>
-          <div class="product-body">
-            <span class="cat">Men · Kurta</span>
-            <h3>Festive Kurta — Cream</h3>
-            <p>Crisp cotton kurta with a mandarin collar. Made for pujas, weddings and family photos.</p>
-            <div class="price-row"><span class="price">NPR 2,499<small>SAMPLE PRICE</small></span><span class="price-old">NPR 2,999</span></div>
-            <button class="btn btn-outline enquire-btn" type="button" data-enquire="Festive Kurta — Cream">Enquire to Order</button>
-          </div>
-        </article>
-
-        <article class="product" data-category="women">
-          <div class="product-visual pv-d">
-            <span class="badge">Bestseller</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-1.5 1.5-3 2.5-4 4l-2 3 3 1-2 9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l-2-9 3-1-2-3c-1-1.5-2.5-2.5-4-4z"/><path d="M8 15h8"/></svg>
-          </div>
-          <div class="product-body">
-            <span class="cat">Women · Dress</span>
-            <h3>Everyday Midi Dress</h3>
-            <p>Flowy midi dress with pockets and a flattering cut. Dress it up or down.</p>
-            <div class="price-row"><span class="price">NPR 1,899<small>SAMPLE PRICE</small></span><span class="price-old">NPR 2,299</span></div>
-            <button class="btn btn-outline enquire-btn" type="button" data-enquire="Everyday Midi Dress">Enquire to Order</button>
-          </div>
-        </article>
-
-      </div>
-      <p class="sample-note"><strong>Sample prices:</strong> every price on this page is a sample for demonstration only. The shop confirms the real price, size and availability when you enquire.</p>
+<!-- REVIEWS — static grid, no marquee -->
+<section class="section reviews" id="reviews" aria-label="What customers say">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What Customers Say</span>
+      <h2>Word of mouth, in their words</h2>
+      <p>Sample reviews for the demo — the shop's real customers say the same, in person, most days.</p>
     </div>
-  </section>
-
-  <!-- WHY US -->
-  <section id="why" aria-labelledby="why-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Why Urban Threads</p>
-        <h2 id="why-title">Shopping that feels easy</h2>
-        <p>Three simple promises — the same ones you'd hear from the shopkeeper in store.</p>
-      </div>
-      <div class="features">
-        <div class="feature">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          </div>
-          <div><h3>Fabrics you can trust</h3><p>Every piece is checked for stitching, colour and comfort before it goes on the rail.</p></div>
-        </div>
-        <div class="feature">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <div><h3>Honest, fair prices</h3><p>Clear prices on every tag — no bargaining stress, no surprise charges at the counter.</p></div>
-        </div>
-        <div class="feature">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          </div>
-          <div><h3>Enquire in a minute</h3><p>Send the form below and the shop replies with size, availability and pickup details.</p></div>
-        </div>
-      </div>
+    <div class="reviews-grid">
+      <article class="review reveal">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>"Bought a kurtha set for my sister's wedding. The staff helped me match the dupatta and didn't push anything I didn't want."</blockquote>
+        <footer><b>Sunita Jha</b>Janakpur</footer>
+      </article>
+      <article class="review reveal">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>"One shop, clothes for the whole family. My son picked his own festive kurta and actually wanted to wear it."</blockquote>
+        <footer><b>Ramesh Sah</b>Janakpur</footer>
+      </article>
+      <article class="review reveal">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>"Fair prices and they tell you honestly when a size doesn't suit you. That is why I keep coming back."</blockquote>
+        <footer><b>Priya Kumari</b>Janakpur</footer>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ENQUIRY + CONTACT -->
-  <section id="enquiry" class="enquiry" aria-labelledby="enquiry-title">
-    <div class="container enquiry-grid">
-      <div id="contact">
-        <p class="eyebrow">Order Enquiry · Visit Us</p>
-        <h2 id="enquiry-title">Ask about a style, or come try it on</h2>
-        <p>Send an enquiry and the shop will confirm the size and availability. Or walk in — the rail is always full and the fitting room is open.</p>
-        <ul class="contact-list">
-          <li>
-            <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            <div><b>Visit the boutique</b><span>Janakpur, Madhesh Province, Nepal<br>(Sample address — demo website)</span></div>
-          </li>
-          <li>
-            <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.79.66 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.23a2 2 0 0 1 2.11-.45c.83.32 1.72.54 2.62.66A2 2 0 0 1 22 16.92z"/></svg></span>
-            <div><b>Call / WhatsApp</b><span>98XXXXXXXX (sample number)</span></div>
-          </li>
-          <li>
-            <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
-            <div><b>Email</b><span>hello@urbanthreads.example (sample)</span></div>
-          </li>
-        </ul>
-        <div class="hours">
-          <h3>Opening hours</h3>
-          <dl>
-            <dt>Sunday – Friday</dt><dd>10:00 AM – 8:00 PM</dd>
-            <dt>Saturday</dt><dd>10:00 AM – 6:00 PM</dd>
-          </dl>
+<!-- ENQUIRY -->
+<section class="section enquiry" id="enquiry" aria-label="Enquire about a piece">
+  <div class="wrap">
+    <div class="enquiry-grid">
+      <div class="contact-card reveal" id="contact">
+        <span class="eyebrow on-dark">Visit or Call</span>
+        <h3>Come in, or send an enquiry</h3>
+        <p>The fastest way to check a size or hold a piece is to call the shop or walk in. This form sends a demo enquiry — no real order is placed.</p>
+        <div class="contact-rows">
+          <div class="contact-row">
+            <span class="c-ico" aria-hidden="true">📍</span>
+            <div><h4>Visit the boutique</h4><p>Urban Threads Boutique<br>Janakpur, Nepal</p></div>
+          </div>
+          <div class="contact-row">
+            <span class="c-ico" aria-hidden="true">📞</span>
+            <div><h4>Call the shop</h4><p><b>98XXXXXXXX</b><br>Call to confirm hours &amp; availability</p></div>
+          </div>
+          <div class="contact-row">
+            <span class="c-ico" aria-hidden="true">🕐</span>
+            <div><h4>Hours</h4><p>Open 7 days a week.<br><b>Call to confirm</b> today's hours.</p></div>
+          </div>
+          <div class="contact-row">
+            <span class="c-ico" aria-hidden="true">👗</span>
+            <div><h4>Try in store</h4><p>Fitting room free, no purchase needed.<br>Sizes XS–XXL on most styles.</p></div>
+          </div>
         </div>
       </div>
-
-      <div class="form-card">
-        <h3>Order enquiry form</h3>
-        <p>Fill this in and the shop will get back to you. This is a demo form — nothing is sent anywhere.</p>
-        <form id="enquiry-form" novalidate>
-          <div class="field">
-            <label for="f-name">Your name <span aria-hidden="true">*</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Aarav Sharma">
+      <div class="form-card reveal">
+        <h3>Plan an outfit, then enquire</h3>
+        <p>Pick pieces below to see a sample total — then send it as your enquiry. All prices are samples.</p>
+        <p class="builder-title">Build your outfit (sample prices)</p>
+        <div class="builder-grid" id="builderGrid">
+          <label class="builder-item"><input type="checkbox" value="1499" data-name="Everyday Cotton Shirt — White"><span class="b-name">Cotton Shirt — White</span><span class="b-price">NPR 1,499</span></label>
+          <label class="builder-item"><input type="checkbox" value="2499" data-name="Floral Kurtha Set"><span class="b-name">Floral Kurtha Set</span><span class="b-price">NPR 2,499</span></label>
+          <label class="builder-item"><input type="checkbox" value="999" data-name="Daisy Frock — Pink"><span class="b-name">Daisy Frock — Pink</span><span class="b-price">NPR 999</span></label>
+          <label class="builder-item"><input type="checkbox" value="2999" data-name="Everyday Denim Jacket"><span class="b-name">Denim Jacket</span><span class="b-price">NPR 2,999</span></label>
+          <label class="builder-item"><input type="checkbox" value="4499" data-name="Chiffon Saree — Maroon"><span class="b-name">Chiffon Saree — Maroon</span><span class="b-price">NPR 4,499</span></label>
+          <label class="builder-item"><input type="checkbox" value="1999" data-name="Festive Kurta — Cream"><span class="b-name">Festive Kurta — Cream</span><span class="b-price">NPR 1,999</span></label>
+          <label class="builder-item"><input type="checkbox" value="1799" data-name="Festive Kurta Set — Boys"><span class="b-name">Festive Kurta Set — Boys</span><span class="b-price">NPR 1,799</span></label>
+          <label class="builder-item"><input type="checkbox" value="2199" data-name="Flutter Dress — Cream"><span class="b-name">Flutter Dress — Cream</span><span class="b-price">NPR 2,199</span></label>
+        </div>
+        <div class="builder-total" id="builderTotal" aria-live="polite">
+          <div class="row"><span>Subtotal</span><b id="btSub">NPR 0</b></div>
+          <div class="row saving" id="btSaveRow" hidden><span>Bundle saving (10% on 3+ pieces)</span><b id="btSave">− NPR 0</b></div>
+          <div class="row grand"><span>Sample total</span><b id="btGrand">NPR 0</b></div>
+          <p class="s-note">Sample total only — the shop confirms the real price. Pick 3+ pieces for a 10% bundle saving (sample).</p>
+        </div>
+        <button type="button" class="btn btn-primary form-submit" id="addToEnquiry">Add these pieces to my enquiry</button>
+        <form id="enquiryForm" novalidate>
+          <div class="form-field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita Jha">
+            <p class="form-err" id="errName" hidden>Please enter your name.</p>
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-phone">Phone <span aria-hidden="true">*</span></label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="98XXXXXXXX">
-            </div>
-            <div class="field">
-              <label for="f-size">Size</label>
-              <select id="f-size" name="size">
-                <option value="">Select a size</option>
-                <option>XS</option><option>S</option><option>M</option><option>L</option>
-                <option>XL</option><option>XXL</option><option>Kids 2–4</option>
-                <option>Kids 5–8</option><option>Kids 9–12</option>
-              </select>
-            </div>
+          <div class="form-field">
+            <label for="fPhone">Mobile number</label>
+            <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98XXXXXXXX">
+            <p class="form-err" id="errPhone" hidden>Enter a valid Nepali mobile number (starts with 98, 97 or 96, 10 digits).</p>
+            <p class="form-hint">We only use this to reply to your enquiry.</p>
           </div>
-          <div class="field">
-            <label for="f-item">Item you're interested in <span aria-hidden="true">*</span></label>
-            <select id="f-item" name="item" required>
-              <option value="">Select an item</option>
-              <option>Classic Cotton Shirt</option>
+          <div class="form-field">
+            <label for="fItem">Which piece are you asking about?</label>
+            <select id="fItem" name="item">
+              <option value="">Choose a piece…</option>
+              <option>Everyday Cotton Shirt — White</option>
               <option>Floral Kurtha Set</option>
-              <option>Twirl Frock — Ages 4–8</option>
+              <option>Daisy Frock — Pink</option>
               <option>Everyday Denim Jacket</option>
               <option>Chiffon Saree — Maroon</option>
-              <option>Boys' Festive Set</option>
               <option>Festive Kurta — Cream</option>
-              <option>Everyday Midi Dress</option>
+              <option>Festive Kurta Set — Boys</option>
+              <option>Flutter Dress — Cream</option>
               <option>Something else — I'll describe it below</option>
             </select>
+            <p class="form-err" id="errItem" hidden>Please choose a piece, or "Something else".</p>
           </div>
-          <div class="field">
-            <label for="f-msg">Message <span class="hint">(optional)</span></label>
-            <textarea id="f-msg" name="message" placeholder="Colour preference, quantity, pickup or delivery question…"></textarea>
-            <p class="hint">No payment is taken here. The shop confirms price and availability first.</p>
+          <div class="form-field">
+            <label for="fMsg">Your message <span style="font-weight:400;color:var(--neutral-500)">(optional)</span></label>
+            <textarea id="fMsg" name="message" placeholder="e.g. Do you have the Chiffon Saree in size M?"></textarea>
           </div>
-          <button class="btn btn-primary" type="submit" style="width:100%">Send Enquiry</button>
-          <div class="form-success" id="form-success" role="status">Thank you! Your enquiry has been noted (demo — nothing was sent). The shop would normally reply within a day.</div>
+          <button type="submit" class="btn btn-amber form-submit">Send enquiry</button>
+          <div class="form-success" id="formSuccess" hidden>
+            <b>Thank you — enquiry noted (demo).</b>
+            <span id="formSuccessText">We'll call you back soon. No real order was placed — this is a demo form.</span>
+          </div>
         </form>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" aria-label="Visit the boutique">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Urban Threads Boutique · Janakpur</span>
+      <h2>Come and have a look</h2>
+      <p>The rails are full, the fitting room is free, and there is no pressure to buy. Walk in any day — or send an enquiry first.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#enquiry">Send an enquiry <span class="arr">→</span></a>
+        <a class="btn btn-outline" href="#collection">Browse the collection</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="container">
+<footer class="site-footer">
+  <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="logo" href="#top" aria-label="Urban Threads Boutique — back to top">
-          <span aria-hidden="true"><span class="u-stitch">U</span>RBAN&nbsp;THREADS</span>
-          <small>BOUTIQUE · JANAKPUR</small>
-        </a>
-        <p style="margin-top:14px;max-width:28rem">Fashion for men, women and kids in Janakpur — everyday wear, festive outfits and new styles every week.</p>
+        <div class="footer-logo"><span><span class="u-stitch">U</span>RBAN THREADS</span></div>
+        <p>Fashion for the whole family — men's, women's and kids' clothing in Janakpur. Honest prices, sizes XS–XXL, try before you buy.</p>
       </div>
-      <div>
-        <h4>Shop</h4>
+      <div class="footer-col">
+        <h3>Shop</h3>
         <ul>
-          <li><a href="#collections">Collections</a></li>
-          <li><a href="#arrivals">New Arrivals</a></li>
+          <li><a href="#collection">The Collection</a></li>
+          <li><a href="#new">New Arrivals</a></li>
           <li><a href="#why">Why Us</a></li>
-          <li><a href="#enquiry">Order Enquiry</a></li>
+          <li><a href="#reviews">Reviews</a></li>
         </ul>
       </div>
-      <div>
-        <h4>Contact</h4>
+      <div class="footer-col">
+        <h3>Visit</h3>
         <ul>
-          <li>Janakpur, Nepal (sample)</li>
-          <li>98XXXXXXXX (sample)</li>
-          <li>Sun–Fri 10 AM – 8 PM</li>
-          <li>Sat 10 AM – 6 PM</li>
+          <li>Urban Threads Boutique</li>
+          <li>Janakpur, Nepal</li>
+          <li>Phone: 98XXXXXXXX</li>
+          <li>Hours: Call to confirm</li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Urban Threads Boutique — demo website. All prices, phone numbers and details are samples.</p>
-      <p>Demo built by Taigra Nexus Labs.</p>
+      <span>© 2026 Urban Threads Boutique — demo website. All prices shown are samples.</span>
+      <span>Janakpur · Men · Women · Kids</span>
     </div>
   </div>
 </footer>
 
+<div class="mobile-cta" role="navigation" aria-label="Quick actions">
+  <a class="btn btn-outline" href="#contact">Call the Shop</a>
+  <a class="btn btn-primary" href="#enquiry">Send Enquiry</a>
+</div>
+
 <script>
 (function(){
-  "use strict";
-  /* --- Category filters --- */
-  var filterBtns = document.querySelectorAll(".filter-btn");
-  var products = document.querySelectorAll(".product");
-  function setFilter(value){
-    filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.filter === value ? "true" : "false"); });
-    products.forEach(function(p){
-      p.style.display = (value === "all" || p.dataset.category === value) ? "" : "none";
-    });
+"use strict";
+const $=(s,c)=>(c||document).querySelector(s);
+const $$=(s,c)=>Array.from((c||document).querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const npr=n=>("NPR "+Math.round(n).toLocaleString("en-IN"));
+
+/* ---------- Mobile nav ---------- */
+const navToggle=$("#navToggle"),mobileNav=$("#mobileNav");
+if(navToggle&&mobileNav){
+  navToggle.addEventListener("click",()=>{
+    const open=mobileNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded",String(open));
+    navToggle.setAttribute("aria-label",open?"Close menu":"Open menu");
+  });
+  $$("a",mobileNav).forEach(a=>a.addEventListener("click",()=>{
+    mobileNav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded","false");
+  }));
+}
+
+/* ---------- Iris scroll hero (dot-origin bloom) ---------- */
+const hero=$(".iris-hero"),sticky=$("#irisSticky"),layer=$("#irisLayer"),
+      photo=$("#irisPhoto"),copy=$("#irisCopy"),headline=$("#irisHeadline"),
+      outro=$("#irisOutro"),hint=$("#irisHint"),dot=$("#irisDot");
+function irisMetrics(){
+  const cs=getComputedStyle(sticky);
+  const vh=parseFloat(cs.height)||window.innerHeight;
+  const vw=parseFloat(cs.width)||window.innerWidth;
+  const top=hero.getBoundingClientRect().top+window.scrollY; /* hero, not sticky: a stuck element's rect moves with scroll, which would freeze p at 0 */
+  const total=hero.offsetHeight-vh;
+  return {vh,vw,top,total};
+}
+let irisDotPt=null;
+function measureDot(){
+  if(!dot)return;
+  const r=dot.getBoundingClientRect();
+  irisDotPt={x:r.left+r.width/2,y:r.top+r.height/2};
+  requestAnimationFrame(updateIris);
+}
+function updateIris(){
+  if(!hero||!layer||!photo||!copy||!headline||!outro)return;
+  const m=irisMetrics();
+  if(m.total<=0)return;
+  const p=clamp((window.scrollY-m.top)/m.total,0,1);
+  /* Copy fades out by p=0.28; headline over the photo fades in 0.34→0.55, out 0.82→0.95; outro fades in 0.88→1. */
+  copy.style.opacity=p<0.16?1:String(Math.max(0,1-(p-0.16)/0.12));
+  copy.style.transform="translateY("+(-30*p)+"px)";
+  copy.style.pointerEvents=p>0.25?"none":"";
+  headline.style.opacity=p<0.34?0:(p<0.55?String((p-0.34)/0.21):(p<0.82?1:String(Math.max(0,1-(p-0.82)/0.13))));
+  outro.style.opacity=p<0.88?0:String((p-0.88)/0.12);
+  outro.style.pointerEvents=p>0.96?"auto":"none";
+  if(hint)hint.style.opacity=p>0.08?0:1;
+  let cx,cy;
+  if(irisDotPt){
+    const stickyTop=sticky.getBoundingClientRect().top;
+    const lx=irisDotPt.x-sticky.getBoundingClientRect().left;
+    const ly=irisDotPt.y-stickyTop;
+    const t=clamp(p/0.22,0,1);
+    cx=lx+(m.vw/2-lx)*t; cy=ly+(m.vh/2-ly)*t;
+  }else{cx=m.vw/2;cy=m.vh/2;}
+  const startR=16, endR=Math.hypot(m.vw,m.vh)*0.75;
+  const open=clamp(p/0.88,0,1);
+  const eased=open*open*(3-2*open);
+  const r=startR+(endR-startR)*eased;
+  layer.style.clipPath="circle("+r.toFixed(1)+"px at "+cx.toFixed(1)+"px "+cy.toFixed(1)+"px)";
+  photo.style.transform="scale("+(1.14-0.14*eased).toFixed(3)+")";
+  const outroFocusables=$$("a,button",outro);
+  outroFocusables.forEach(el=>{el.tabIndex=p>0.96?0:-1;});
+}
+let heroReady=false;
+function tryEnableIris(){
+  if(heroReady)return;
+  if(!hero||!sticky)return;
+  if(reduced)return; /* no iris: normal hero fallback (see CSS) */
+  hero.classList.add("is-iris-ready");
+  heroReady=true;
+  measureDot();
+  updateIris();
+}
+window.addEventListener("scroll",()=>{if(heroReady)requestAnimationFrame(updateIris);},{passive:true});
+window.addEventListener("resize",()=>{if(heroReady){measureDot();updateIris();}});
+window.addEventListener("load",()=>{if(heroReady)measureDot();});
+setTimeout(()=>{if(heroReady)measureDot();},600);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(heroReady)measureDot();});
+tryEnableIris();
+
+/* ---------- Marquee: duplicate the strip content once for a seamless loop ---------- */
+const track=$("#marqueeTrack");
+if(track){track.innerHTML+=track.innerHTML;}
+
+/* ---------- Gentle reveals ---------- */
+const revealEls=$$(".reveal");
+if("IntersectionObserver" in window&&!reduced){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+  },{threshold:0.12,rootMargin:"0px 0px -40px 0px"});
+  revealEls.forEach(el=>io.observe(el));
+}else{revealEls.forEach(el=>el.classList.add("in"));}
+
+/* ---------- Count-up stats ---------- */
+const ticks=$$(".tick");
+function runTickers(){
+  ticks.forEach(el=>{
+    const target=parseFloat(el.dataset.target||"0"),suffix=el.dataset.suffix||"";
+    if(reduced){el.textContent=target+suffix;return;}
+    const dur=1100,t0=performance.now();
+    const step=now=>{
+      const k=clamp((now-t0)/dur,0,1);
+      el.textContent=Math.round(target*(1-Math.pow(1-k,3)))+suffix;
+      if(k<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+const statsSec=$(".stats");
+if(statsSec&&"IntersectionObserver" in window){
+  const so=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){runTickers();so.disconnect();}});
+  },{threshold:0.35});
+  so.observe(statsSec);
+}else{runTickers();}
+
+/* ---------- Arc Gallery (21st.dev #5509, vanilla recreation) ---------- */
+const viewport=$("#arcViewport"),stage=$("#arcStage");
+const slides=$$(".arc-slide",stage),dotsWrap=$("#arcDots");
+let arcIndex=0;
+const N=slides.length;
+slides.forEach((s,i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="arc-dot";b.setAttribute("role","tab");
+  b.setAttribute("aria-label","Show photo "+(i+1)+" of "+N);
+  b.addEventListener("click",()=>{goArc(i);});
+  dotsWrap.appendChild(b);
+});
+const dots=$$(".arc-dot",dotsWrap);
+function arcMetrics(){
+  const w=viewport.clientWidth;
+  return w<560?{x:128,sag:52,rot:8}:{x:w<900?205:300,sag:w<900?68:95,rot:10};
+}
+function layoutArc(animate){
+  const m=arcMetrics();
+  slides.forEach((slide,i)=>{
+    let d=i-arcIndex;
+    if(d>N/2)d-=N; if(d<-N/2)d+=N;
+    const x=d*m.x, y=Math.abs(d)*m.sag, rot=d*m.rot;
+    const scale=d===0?1:Math.max(0.58,1-Math.abs(d)*0.13);
+    const op=d===0?1:Math.max(0.25,1-Math.abs(d)*0.28);
+    const blur=Math.abs(d)>=2?"blur(1.5px)":"none";
+    slide.style.transition=animate?"transform .55s cubic-bezier(.22,.61,.21,1),opacity .55s ease,filter .55s ease":"none";
+    slide.style.transform="translateX("+x+"px) translateY("+y+"px) rotate("+rot+"deg) scale("+scale+")";
+    slide.style.opacity=op;
+    slide.style.filter=blur;
+    slide.style.zIndex=String(20-Math.abs(d));
+    slide.setAttribute("aria-hidden",d!==0?"true":"false");
+    slide.tabIndex=d===0?0:-1;
+  });
+  dots.forEach((d,i)=>d.setAttribute("aria-current",i===arcIndex?"true":"false"));
+}
+function goArc(i){
+  arcIndex=((i%N)+N)%N;
+  layoutArc(true);
+}
+$("#arcPrev").addEventListener("click",()=>goArc(arcIndex-1));
+$("#arcNext").addEventListener("click",()=>goArc(arcIndex+1));
+viewport.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"){goArc(arcIndex-1);e.preventDefault();}
+  if(e.key==="ArrowRight"){goArc(arcIndex+1);e.preventDefault();}
+});
+/* Click a slide: centre it; if already centred, follow its shop link (filter the arrivals grid). */
+let dragMoved=false;
+slides.forEach(slide=>{
+  slide.addEventListener("click",()=>{
+    if(dragMoved)return;
+    const idx=parseInt(slide.dataset.index,10);
+    if(idx===arcIndex){applyFilter(slide.dataset.filter||"all");$("#new").scrollIntoView({behavior:reduced?"auto":"smooth"});}
+    else goArc(idx);
+  });
+});
+/* Drag along the arc (pointer events; vertical scroll stays native). */
+let dragStartX=null,dragDX=0,dragPointer=null;
+viewport.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button")&&e.pointerType==="mouse"&&e.button!==0)return;
+  dragStartX=e.clientX;dragDX=0;dragMoved=false;dragPointer=e.pointerId;
+  viewport.setPointerCapture(e.pointerId);
+});
+viewport.addEventListener("pointermove",e=>{
+  if(dragStartX===null||e.pointerId!==dragPointer)return;
+  dragDX=e.clientX-dragStartX;
+  if(Math.abs(dragDX)>8)dragMoved=true;
+});
+viewport.addEventListener("pointerup",e=>{
+  if(dragStartX===null||e.pointerId!==dragPointer)return;
+  const w=viewport.clientWidth,step=w<560?70:110;
+  if(Math.abs(dragDX)>step)goArc(arcIndex-(dragDX>0?1:-1));
+  else if(dragMoved)layoutArc(true);
+  dragStartX=null;dragDX=0;dragPointer=null;
+  setTimeout(()=>{dragMoved=false;},50);
+});
+viewport.addEventListener("pointercancel",()=>{dragStartX=null;dragDX=0;dragPointer=null;});
+window.addEventListener("resize",()=>layoutArc(false));
+layoutArc(false);
+
+/* ---------- Arrival filters + count line ---------- */
+const cards=$$(".product-card"),countLine=$("#arrivalsCount");
+function applyFilter(f){
+  let shown=0;
+  cards.forEach(c=>{
+    const ok=f==="all"||c.dataset.cat===f;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  countLine.textContent="Showing "+shown+" of "+cards.length+" pieces"+(f==="all"?"":" — "+f);
+  $$(".filters button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===f)));
+}
+$$(".filters button").forEach(b=>b.addEventListener("click",()=>applyFilter(b.dataset.filter)));
+
+/* ---------- Enquire buttons pre-fill the form ---------- */
+const fItem=$("#fItem"),fMsg=$("#fMsg");
+$$(".enquire-btn").forEach(btn=>btn.addEventListener("click",()=>{
+  const item=btn.dataset.item;
+  fItem.value=item;
+  fItem.setAttribute("aria-invalid","false");
+  const err=$("#errItem");if(err)err.hidden=true;
+  $("#enquiry").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  $("#fName").focus({preventScroll:true});
+}));
+
+/* ---------- Outfit builder ---------- */
+const builderBoxes=$$("#builderGrid input[type=checkbox]");
+const btSub=$("#btSub"),btSave=$("#btSave"),btSaveRow=$("#btSaveRow"),btGrand=$("#btGrand");
+function updateBuilder(){
+  let sub=0,count=0;
+  builderBoxes.forEach(b=>{if(b.checked){sub+=parseInt(b.value,10);count++;}});
+  const save=count>=2?Math.round(sub*0.10):0;
+  btSub.textContent=npr(sub);
+  btSave.textContent="− "+npr(save);
+  btSaveRow.hidden=save===0;
+  btGrand.textContent=npr(sub-save);
+}
+builderBoxes.forEach(b=>b.addEventListener("change",updateBuilder));
+updateBuilder();
+$("#addToEnquiry").addEventListener("click",()=>{
+  const picked=builderBoxes.filter(b=>b.checked);
+  if(picked.length===0){
+    fMsg.value="";
+    fMsg.placeholder="Pick pieces above first, or type your question here.";
+    fMsg.focus();
+    return;
   }
-  filterBtns.forEach(function(btn){
-    btn.addEventListener("click", function(){ setFilter(btn.dataset.filter); });
-  });
-  /* Collection cards jump to arrivals with the matching filter */
-  document.querySelectorAll("[data-filter-link]").forEach(function(link){
-    link.addEventListener("click", function(){ setFilter(link.dataset.filterLink); });
-  });
+  const names=picked.map(b=>b.dataset.name);
+  fItem.value=names[0];
+  fMsg.value="Hi, I'd like to enquire about: "+names.join(", ")+". Sample total "+btGrand.textContent+" (sample prices).";
+  $("#enquiryForm").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  $("#fName").focus({preventScroll:true});
+});
 
-  /* --- "Enquire to Order" pre-fills the form --- */
-  var itemSelect = document.getElementById("f-item");
-  var nameInput = document.getElementById("f-name");
-  document.querySelectorAll("[data-enquire]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var item = btn.dataset.enquire;
-      for (var i = 0; i < itemSelect.options.length; i++){
-        if (itemSelect.options[i].text === item){ itemSelect.selectedIndex = i; break; }
-      }
-      document.getElementById("enquiry").scrollIntoView({behavior:"smooth"});
-      nameInput.focus({preventScroll:true});
-    });
-  });
-
-  /* --- Enquiry form (demo: validate, show confirmation, no network) --- */
-  var form = document.getElementById("enquiry-form");
-  var success = document.getElementById("form-success");
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var name = nameInput.value.trim();
-    var phone = document.getElementById("f-phone").value.trim();
-    var item = itemSelect.value;
-    if (!name){ nameInput.focus(); nameInput.setAttribute("aria-invalid","true"); return; }
-    if (!phone){ document.getElementById("f-phone").focus(); return; }
-    if (!item){ itemSelect.focus(); return; }
-    success.classList.add("show");
-    success.scrollIntoView({behavior:"smooth", block:"nearest"});
-    form.reset();
-  });
+/* ---------- Enquiry form validation ---------- */
+const form=$("#enquiryForm"),fName=$("#fName"),fPhone=$("#fPhone"),success=$("#formSuccess");
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  let ok=true;
+  const nameOk=fName.value.trim().length>0;
+  $("#errName").hidden=nameOk;fName.setAttribute("aria-invalid",String(!nameOk));if(!nameOk)ok=false;
+  const digits=fPhone.value.replace(/[\s-]/g,"");
+  const phoneOk=/^9[678]\d{8}$/.test(digits);
+  $("#errPhone").hidden=phoneOk;fPhone.setAttribute("aria-invalid",String(!phoneOk));if(!phoneOk)ok=false;
+  const itemOk=fItem.value!=="";
+  $("#errItem").hidden=itemOk;fItem.setAttribute("aria-invalid",String(!itemOk));if(!itemOk)ok=false;
+  if(!ok)return;
+  $("#formSuccessText").textContent="Thanks, "+fName.value.trim().split(" ")[0]+" — your enquiry about \""+fItem.value+"\" is noted (demo). The shop will call "+digits+" back. No real order was placed.";
+  success.hidden=false;
+  success.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  form.reset();updateBuilder();
+  setTimeout(()=>{success.hidden=true;},12000);
+});
 })();
 </script>
 </body>
