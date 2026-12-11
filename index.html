@@ -114,63 +114,52 @@ button{font-family:inherit;cursor:pointer}
 .btn-sm{padding:var(--sp-1) var(--sp-2);font-size:var(--fs-base)}
 .btn .arr{font-weight:800}
 
-/* ============ IRIS HERO — scroll-driven, YRT style: one real photo, one focal point.
-   The photo blooms out of the amber full stop at the end of the headline. ============ */
-.iris-hero{position:relative;background:linear-gradient(180deg,var(--primary-50),#fff)}
-.iris-hero-sticky{position:relative;min-height:calc(100svh - var(--header-h));display:flex;align-items:center;justify-content:center;overflow:hidden}
-.iris-hero.is-iris-ready{height:280svh}
-.iris-hero.is-iris-ready .iris-hero-sticky{position:sticky;top:var(--header-h);height:calc(100svh - var(--header-h))}
-.iris-copy{position:relative;z-index:1;text-align:center;padding:var(--sp-5) var(--sp-3) var(--sp-6);max-width:920px;will-change:opacity,transform}
-.iris-copy .kicker{font-family:var(--font-display);font-size:var(--fs-xs);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary-700)}
-.iris-copy h1{font-size:clamp(2.5rem,7vw,4.25rem);font-weight:800;margin:var(--sp-3) 0 var(--sp-2);letter-spacing:-.02em}
-.iris-copy h1 em{font-style:normal;color:var(--primary-700)}
-.iris-copy .iris-point{display:inline-block;color:var(--accent-500)}
-.iris-copy .lead{font-size:clamp(1rem,2.4vw,1.3125rem);max-width:var(--measure);margin:0 auto}
-.iris-copy .hero-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center;margin-top:var(--sp-4)}
-.iris-copy .hero-note{margin-top:var(--sp-3);font-size:var(--fs-base);color:var(--neutral-500)}
-.iris-copy .hero-note b{color:var(--neutral-700)}
-.iris-scroll-hint{position:absolute;left:50%;bottom:var(--sp-3);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);color:var(--neutral-500);font-size:var(--fs-xs);font-weight:700;letter-spacing:.22em;text-transform:uppercase;z-index:1}
-.iris-scroll-hint .chev{width:20px;height:20px;border-right:2px solid var(--accent-500);border-bottom:2px solid var(--accent-500);transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+/* ============ VELUNO HERO (lesson 13, pattern 02) — split hero, blob photo, rotating SALE badge.
+   Static: no pin, no scroll-linked motion. The headline prints exactly once. ============ */
+.veluno-hero{position:relative;background:linear-gradient(180deg,var(--primary-50),#fff);padding:var(--sp-5) 0 var(--sp-6);overflow:clip}
+.hero-grid{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--sp-5);align-items:center}
+.hero-copy .kicker{font-family:var(--font-display);font-size:var(--fs-xs);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary-700)}
+.hero-copy h1{font-size:clamp(2.5rem,7vw,4.25rem);font-weight:800;margin:var(--sp-3) 0 var(--sp-2);letter-spacing:-.02em}
+.hero-copy h1 em{font-style:normal;color:var(--primary-700)}
+.hero-copy .hero-point{color:var(--accent-500)}
+.hero-copy .lead{font-size:clamp(1rem,2.4vw,1.3125rem);max-width:var(--measure)}
+.hero-copy .hero-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-4)}
+.hero-copy .hero-note{margin-top:var(--sp-3);font-size:var(--fs-base);color:var(--neutral-500)}
+.hero-copy .hero-note b{color:var(--neutral-700)}
+/* Small product card, bottom-left of the copy column (Veluno's "Apex Chronograph" card). */
+.hero-product{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-4);padding:var(--sp-2);background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);max-width:377px;transition:box-shadow .2s ease}
+.hero-product:hover{box-shadow:var(--shadow-md);text-decoration:none}
+.hero-product img{width:89px;height:89px;object-fit:cover;border-radius:var(--sp-1);flex:none}
+.hero-product .hp-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hero-product .hp-name{font-family:var(--font-display);font-weight:700;font-size:var(--fs-base);color:var(--neutral-900)}
+.hero-product .hp-line{font-size:var(--fs-xs);color:var(--neutral-500)}
+.hero-product .hp-cta{font-size:var(--fs-xs);font-weight:700;color:var(--primary-700)}
+/* Blob photo — organic shape; the person wearing the clothes tells the story (lesson 6). */
+.hero-media{position:relative}
+.hero-blob{border-radius:55% 45% 60% 40%/50% 60% 40% 55%;overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero-blob img{width:100%;aspect-ratio:6/5;object-fit:cover;object-position:center 30%}
+/* Rotating SALE badge — the pattern's one small motion detail. */
+.sale-badge{position:absolute;left:-13px;bottom:var(--sp-4);width:144px;height:144px;display:block;text-decoration:none}
+.sale-badge .badge-ring{width:100%;height:100%;animation:spin 24s linear infinite}
+.sale-badge .badge-ring text{font-family:var(--font-display);font-size:12.5px;font-weight:700;letter-spacing:4px;fill:var(--neutral-900)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sale-badge .badge-centre{position:absolute;inset:0;margin:auto;width:89px;height:89px;border-radius:50%;background:var(--primary-900);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:700;line-height:1.3}
+.sale-badge .badge-centre .arr{font-size:var(--fs-xl);line-height:1}
+.sale-badge:hover .badge-centre{background:var(--primary-800)}
+/* Scroll cue — fixed at the viewport bottom on load; fades out within the first 25% of the hero scroll (JS).
+   On mobile it sits 89px up, clear of the fixed CTA bar (~55px + safe area). */
+.scroll-hint{position:fixed;left:50%;bottom:var(--sp-3);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);color:var(--neutral-500);font-size:var(--fs-xs);font-weight:700;letter-spacing:.22em;text-transform:uppercase;z-index:60;pointer-events:none;transition:opacity .3s ease}
+.scroll-hint .chev{width:20px;height:20px;border-right:2px solid var(--accent-500);border-bottom:2px solid var(--accent-500);transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
-.iris-image-layer{position:absolute;inset:0;z-index:2;clip-path:circle(0px at 50% 50%);will-change:clip-path}
-.iris-photo{width:100%;height:100%;object-fit:cover;object-position:center 35%;will-change:transform}
-.iris-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,78,59,.18) 0%,rgba(6,78,59,.34) 55%,rgba(6,78,59,.78) 100%)}
-.iris-photo-headline{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;text-align:center;color:#fff;font-size:clamp(2.125rem,6vw,4.25rem);font-weight:800;padding:0 var(--sp-3);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.45);opacity:0}
-.iris-photo-headline em{font-style:normal;color:var(--primary-300)}
-.iris-photo-headline .iris-point{color:#F59E0B}
-.iris-outro{position:absolute;left:0;right:0;bottom:0;z-index:3;text-align:center;padding:0 var(--sp-3) var(--sp-5);color:#fff;opacity:0;pointer-events:none}
-.iris-outro p{color:var(--primary-100);font-size:var(--fs-lg);max-width:var(--measure);margin:0 auto var(--sp-3)}
-.iris-outro p b{color:#fff}
-.iris-outro .hero-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center}
-.iris-outro .quiet-link{display:inline-block;margin-top:var(--sp-2);color:var(--primary-100);font-weight:700;font-size:var(--fs-base);text-decoration:underline;text-underline-offset:3px}
-.iris-outro .quiet-link:hover{color:#fff}
-/* No-JS / reduced-motion: a normal full-viewport hero — photo as background, copy + CTAs visible */
-.iris-hero:not(.is-iris-ready) .iris-image-layer{clip-path:none}
-.iris-hero:not(.is-iris-ready) .iris-copy{z-index:3}
-.iris-hero:not(.is-iris-ready) .iris-copy .kicker{color:var(--primary-200)}
-.iris-hero:not(.is-iris-ready) .iris-copy h1{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.4)}
-.iris-hero:not(.is-iris-ready) .iris-copy h1 em{color:var(--primary-300)}
-.iris-hero:not(.is-iris-ready) .iris-copy .lead{color:var(--primary-100)}
-.iris-hero:not(.is-iris-ready) .iris-copy .hero-note{color:var(--primary-100)}
-.iris-hero:not(.is-iris-ready) .iris-copy .hero-note b{color:#fff}
-.iris-hero:not(.is-iris-ready) .iris-scroll-hint{color:var(--primary-100)}
-.iris-hero:not(.is-iris-ready) .iris-photo-headline{display:none}
-.iris-hero:not(.is-iris-ready) .iris-outro{display:none}
 
-/* ============ Stats — number ticker ============ */
-.stats{background:var(--primary-900);color:#fff;padding:var(--sp-5) 0}
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3) var(--sp-2);text-align:center}
-.stat b{display:block;font-family:var(--font-display);font-size:clamp(1.625rem,4.6vw,2.625rem);color:var(--primary-300);line-height:1.1}
-.stat span{font-size:var(--fs-base);color:var(--primary-100);font-weight:600}
-.stats-note{text-align:center;color:var(--primary-200);font-size:var(--fs-xs);margin-top:var(--sp-3)}
-
-/* ============ Marquee strip — the page's one marquee ============ */
-.marquee-strip{background:var(--accent-500);overflow:hidden;padding:var(--sp-2) 0}
-.marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
-.marquee-strip:hover .marquee-track{animation-play-state:paused}
-.marquee-track span{color:#fff;font-family:var(--font-display);font-weight:700;font-size:var(--fs-base);letter-spacing:.05em;white-space:nowrap;padding:0 var(--sp-3)}
-.marquee-track .dia{color:var(--accent-700)}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ============ HOW A VISIT WORKS — replaces the generic stats band (the same dark counting band on all 10 sites).
+   A 3-step shop process strip, specific to a boutique: walk in, try on, take your time. ============ */
+.visit{background:#fff;border-bottom:1px solid var(--border)}
+.visit-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+.visit-steps li{border-top:3px dashed var(--accent-500);padding-top:var(--sp-3)}
+.visit-steps .step-no{display:block;font-family:var(--font-display);font-weight:800;font-size:var(--fs-2xl);color:var(--primary-700);line-height:1;margin-bottom:var(--sp-1)}
+.visit-steps h3{margin-bottom:var(--sp-1)}
+@media (max-width:900px){.visit-steps{grid-template-columns:1fr;gap:var(--sp-3)}}
 
 /* ============ Gentle reveal on scroll ============ */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
@@ -185,7 +174,7 @@ button{font-family:inherit;cursor:pointer}
 .arc-slide .arc-frame{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);background:var(--neutral-200)}
 .arc-slide .arc-frame img{width:100%;aspect-ratio:1.618/1;object-fit:cover}
 .arc-slide .arc-cap{position:absolute;left:0;right:0;bottom:0;padding:var(--sp-3) var(--sp-2) var(--sp-2);background:linear-gradient(180deg,transparent,rgba(6,78,59,.72));color:#fff}
-.arc-slide .arc-cap h3{color:#fff;font-size:var(--fs-lg)}
+.arc-slide .arc-cap .arc-cap-title{display:block;color:#fff;font-size:var(--fs-lg);font-family:var(--font-display);font-weight:600;line-height:1.15}
 .arc-slide .arc-cap span{font-size:var(--fs-xs);color:var(--primary-100);font-weight:600}
 .arc-slide .arc-cap .arc-cta{font-size:var(--fs-xs);font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px}
 .arc-slide .arc-cap .arc-cta:hover{color:var(--primary-100)}
@@ -225,25 +214,29 @@ button{font-family:inherit;cursor:pointer}
 .arrivals-note{font-size:var(--fs-xs);color:var(--neutral-500);margin-top:var(--sp-3)}
 .arrivals-note b{color:var(--neutral-700)}
 
-/* ============ Bento — Why shop with us ============ */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2)}
-.bento-cell{border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-3);background:#fff;transition:box-shadow .2s ease}
-.bento-cell:hover{box-shadow:var(--shadow-sm)}
-.bento-cell h3{font-size:var(--fs-lg);margin-bottom:var(--sp-1)}
-.bento-cell p{font-size:var(--fs-base)}
-.bento-cell .b-icon{font-size:var(--fs-xl);display:block;margin-bottom:var(--sp-1)}
-.bento-photo{padding:0;overflow:hidden;position:relative;min-height:233px}
-.bento-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.bento-photo .b-photo-cap{position:absolute;left:0;right:0;bottom:0;padding:var(--sp-3) var(--sp-2) var(--sp-2);background:linear-gradient(180deg,transparent,rgba(6,78,59,.72));color:#fff}
-.bento-photo .b-photo-cap h3{color:#fff}
-.bento-photo .b-photo-cap p{color:var(--primary-100);font-size:var(--fs-xs)}
-.bento-big{grid-column:span 2;grid-row:span 2;min-height:377px}
-.bento-wide{grid-column:span 2;min-height:233px}
+/* ============ WHY US — stitched list + photo (replaces the bento grid used on 6/10 sites).
+   The amber stitch from the wordmark becomes the section's motif: dashed rules between reasons. ============ */
+.why-grid{display:grid;grid-template-columns:1fr 1.618fr;gap:var(--sp-5);align-items:start}
+.why-photo{margin:0}
+.why-photo img{width:100%;aspect-ratio:1.618/1;object-fit:cover;border-radius:var(--radius-lg)}
+.why-photo figcaption{font-size:var(--fs-xs);color:var(--neutral-500);margin-top:var(--sp-2)}
+.why-copy .section-head{margin-bottom:0}
+.why-list{list-style:none;margin-top:var(--sp-3)}
+.why-list li{display:flex;gap:var(--sp-3);padding:var(--sp-3) 0;border-top:2px dashed var(--accent-500)}
+.why-list li:last-child{border-bottom:2px dashed var(--accent-500)}
+.why-list .why-no{font-family:var(--font-display);font-weight:800;font-size:var(--fs-xl);color:var(--primary-700);line-height:1.2;flex:none}
+.why-list h3{margin-bottom:2px}
+@media (max-width:900px){.why-grid{grid-template-columns:1fr;gap:var(--sp-4)}}
 
-/* ============ Testimonials — quiet, static grid (no marquee) ============ */
-.reviews{background:#fff;border-top:1px solid var(--border)}
+/* ============ REVIEWS — hang tags pinned to the board (not the plain quote cards on 8/10 sites).
+   Stitched inner frame + punched hole + a slight tilt, like tags on the shop's notice board. ============ */
+.reviews{background:var(--primary-50);border-top:1px solid var(--border)}
 .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
-.review{border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);background:#fff}
+.review{position:relative;border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-4) var(--sp-3) var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);background:#fff;outline:1.5px dashed var(--accent-500);outline-offset:-8px}
+.review::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:var(--primary-50);border:1.5px solid var(--neutral-300)}
+.review:nth-child(1){rotate:-.7deg}
+.review:nth-child(2){rotate:.5deg}
+.review:nth-child(3){rotate:.7deg}
 .review .stars{color:var(--accent-500);letter-spacing:2px;font-size:var(--fs-base)}
 .review blockquote{color:var(--neutral-700);font-size:1rem;line-height:1.65;flex:1}
 .review footer{font-size:var(--fs-xs);color:var(--neutral-500)}
@@ -320,9 +313,8 @@ button{font-family:inherit;cursor:pointer}
 @media (max-width:900px){
   .arrivals-grid{grid-template-columns:repeat(2,1fr)}
   .reviews-grid{grid-template-columns:repeat(2,1fr)}
-  .bento{grid-template-columns:repeat(2,1fr)}
-  .bento-big{grid-column:span 2;grid-row:span 2;min-height:377px}
-  .bento-wide{grid-column:span 2}
+  .hero-grid{grid-template-columns:1fr;gap:var(--sp-4)}
+  .scroll-hint{bottom:89px}
   .enquiry-grid{grid-template-columns:1fr}
   .contact-card{position:static}
   .footer-grid{grid-template-columns:1fr 1fr}
@@ -342,19 +334,18 @@ button{font-family:inherit;cursor:pointer}
   .hero-actions .btn{width:100%;flex:none}
   .arrivals-grid{grid-template-columns:1fr}
   .reviews-grid{grid-template-columns:1fr}
-  .bento{grid-template-columns:1fr}
-  .bento-big,.bento-wide{grid-column:span 1;min-height:233px}
+  .sale-badge{width:110px;height:110px;left:8px;bottom:13px}
+  .sale-badge .badge-centre{width:68px;height:68px}
   .builder-grid{grid-template-columns:1fr}
   .form-card{padding:var(--sp-3)}
   .footer-grid{grid-template-columns:1fr}
   .arc-viewport{height:377px}
-  .iris-copy .hero-actions{flex-direction:column;align-items:stretch}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
-  .marquee-track{animation:none}
+  .badge-ring{animation:none}
 }
 </style>
 </head>
@@ -386,55 +377,56 @@ button{font-family:inherit;cursor:pointer}
 </header>
 
 <main id="main">
-<!-- HERO — scroll-driven iris: the boutique photo blooms out of the amber full stop -->
-<section class="iris-hero" id="top" aria-label="Welcome to Urban Threads Boutique">
-  <div class="iris-hero-sticky" id="irisSticky">
-    <div class="iris-copy" id="irisCopy">
+<!-- HERO — Veluno split (lesson 13, pattern 02): headline left, blob photo right, rotating SALE badge. Static, no pin. -->
+<section class="veluno-hero" id="top" aria-label="Welcome to Urban Threads Boutique">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
       <span class="kicker">Janakpur · Since 2019</span>
-      <h1>Fashion for the <em>whole family</em><span class="iris-point" id="irisDot">.</span></h1>
+      <h1>Fashion for the <em>whole family</em><span class="hero-point">.</span></h1>
       <p class="lead">Men's, women's and kids' clothing under one roof — honest prices, sizes XS–XXL, and staff who actually help you choose.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#new">See new arrivals <span class="arr">→</span></a>
         <a class="btn btn-outline" href="#collection">Browse the collection</a>
       </div>
-      <p class="hero-note">New arrivals from <b>NPR 999</b> (sample) · Walk in, try on, decide at home.</p>
+      <p class="hero-note">New arrivals from <b>NPR 999</b> (sample) · Loved by <b>500+ customers</b> a month.</p>
+      <a class="hero-product" href="#new">
+        <img src="img/product-saree.jpg" alt="Maroon chiffon saree with a delicate border" decoding="async">
+        <span class="hp-text">
+          <span class="hp-name">Chiffon Saree — Maroon</span>
+          <span class="hp-line">Featured piece · NPR 4,499 · SAMPLE</span>
+          <span class="hp-cta">See it in New Arrivals →</span>
+        </span>
+      </a>
     </div>
-    <div class="iris-image-layer" id="irisLayer" aria-hidden="true">
-      <img class="iris-photo" id="irisPhoto" src="img/hero.jpg" alt="" fetchpriority="high" decoding="async">
-      <div class="iris-shade" aria-hidden="true"></div>
-      <h2 class="iris-photo-headline" id="irisHeadline">Fashion for the <em>whole family</em><span class="iris-point">.</span></h2>
+    <div class="hero-media">
+      <div class="hero-blob"><img src="img/mirror.jpg" alt="A customer trying an emerald dress in front of the arched fitting-room mirror" fetchpriority="high" decoding="async"></div>
+      <a class="sale-badge" href="#new" aria-label="New arrivals every week — shop now">
+        <svg class="badge-ring" viewBox="0 0 144 144" aria-hidden="true">
+          <defs><path id="badgeCircle" d="M72 72 m -58 0 a 58 58 0 1 1 116 0 a 58 58 0 1 1 -116 0"/></defs>
+          <text textLength="364" lengthAdjust="spacing"><textPath href="#badgeCircle">• NEW ARRIVALS • EVERY WEEK • </textPath></text>
+        </svg>
+        <span class="badge-centre"><span class="arr">↗</span>Shop now</span>
+      </a>
     </div>
-    <div class="iris-outro" id="irisOutro">
-      <p>Come in for a look — the rails are full, the fitting room is free, and <b>there is no pressure to buy.</b></p>
-      <div class="hero-actions">
-        <a class="btn btn-amber" href="#new">See what's new <span class="arr">→</span></a>
-        <a class="btn btn-ghost" href="#enquiry">Ask about a piece</a>
-      </div>
-      <a class="quiet-link" href="#collection">Or browse the collection first ↓</a>
-    </div>
-    <div class="iris-scroll-hint" id="irisHint" aria-hidden="true"><span>Scroll</span><span class="chev"></span></div>
   </div>
+  <div class="scroll-hint" id="scrollHint" aria-hidden="true"><span>Scroll</span><span class="chev"></span></div>
 </section>
 
-<!-- STATS -->
-<section class="stats" aria-label="Boutique in numbers">
+<!-- HOW A VISIT WORKS — replaces the generic stats band (the same dark counting band on all 10 sites) -->
+<section class="section visit" aria-label="How a visit works">
   <div class="wrap">
-    <div class="stats-grid">
-      <div class="stat"><b><span class="tick" data-target="500" data-suffix="+">0</span></b><span>happy customers every month</span></div>
-      <div class="stat"><b><span class="tick" data-target="3" data-suffix="">0</span></b><span>sections — men, women &amp; kids</span></div>
-      <div class="stat"><b><span class="tick" data-target="7" data-suffix="">0</span></b><span>days a week, walk-ins welcome</span></div>
-      <div class="stat"><b>XS–XXL</b><span>sizes on most styles</span></div>
+    <div class="section-head center reveal">
+      <span class="eyebrow">In the Shop</span>
+      <h2>How a visit works</h2>
+      <p>Three easy steps, no appointment needed — and no pressure at any of them.</p>
     </div>
-    <p class="stats-note">Figures as stated by the boutique. Sample prices on this demo site.</p>
+    <ol class="visit-steps">
+      <li class="reveal"><span class="step-no">01</span><h3>Walk in</h3><p>No appointment, no queue. Walk-ins welcome seven days a week.</p></li>
+      <li class="reveal"><span class="step-no">02</span><h3>Try it on</h3><p>A proper fitting room, good light, and staff who tell you honestly what suits you.</p></li>
+      <li class="reveal"><span class="step-no">03</span><h3>Take your time</h3><p>Decide at home if you like — there is no pressure to buy today.</p></li>
+    </ol>
   </div>
 </section>
-
-<!-- MARQUEE — the page's one marquee -->
-<div class="marquee-strip" aria-hidden="true">
-  <div class="marquee-track" id="marqueeTrack">
-    <span>New arrivals every week</span><span class="dia">◆</span><span>Men · Women · Kids</span><span class="dia">◆</span><span>Sizes XS–XXL</span><span class="dia">◆</span><span>Try before you buy</span><span class="dia">◆</span><span>Janakpur</span><span class="dia">◆</span>
-  </div>
-</div>
 
 <!-- COLLECTION — Arc Gallery, the page's one animated component -->
 <section class="section arc-section" id="collection" aria-label="The collection">
@@ -449,27 +441,27 @@ button{font-family:inherit;cursor:pointer}
     <div class="arc-stage" id="arcStage">
       <button type="button" class="arc-slide" data-index="0" data-filter="men">
         <span class="arc-frame"><img src="img/men.jpg" alt="Men's rail — white and olive shirts with cream kurtas against an emerald wall" decoding="async" draggable="false">
-        <span class="arc-cap"><h3>Men</h3><span>Shirts, kurtas &amp; smart casual</span><br><span class="arc-cta">Shop men's new arrivals →</span></span></span>
+        <span class="arc-cap"><span class="arc-cap-title">Men</span><span>Shirts, kurtas &amp; smart casual</span><br><span class="arc-cta">Shop men's new arrivals →</span></span></span>
       </button>
       <button type="button" class="arc-slide" data-index="1" data-filter="women">
         <span class="arc-frame"><img src="img/women.jpg" alt="Women's rail — cream dresses, floral kurthas and a maroon chiffon saree on a brass rail" decoding="async" draggable="false">
-        <span class="arc-cap"><h3>Women</h3><span>Kurthas, sarees &amp; dresses</span><br><span class="arc-cta">Shop women's new arrivals →</span></span></span>
+        <span class="arc-cap"><span class="arc-cap-title">Women</span><span>Kurthas, sarees &amp; dresses</span><br><span class="arc-cta">Shop women's new arrivals →</span></span></span>
       </button>
       <button type="button" class="arc-slide" data-index="2" data-filter="kids">
         <span class="arc-frame"><img src="img/kids.jpg" alt="Kids' rail — pink, lavender and yellow frocks with embroidered boys' kurtas" decoding="async" draggable="false">
-        <span class="arc-cap"><h3>Kids</h3><span>Frocks, kurtas &amp; everyday wear</span><br><span class="arc-cta">Shop kids' new arrivals →</span></span></span>
+        <span class="arc-cap"><span class="arc-cap-title">Kids</span><span>Frocks, kurtas &amp; everyday wear</span><br><span class="arc-cta">Shop kids' new arrivals →</span></span></span>
       </button>
       <button type="button" class="arc-slide" data-index="3" data-filter="all">
         <span class="arc-frame"><img src="img/hero.jpg" alt="Inside the boutique — three clothing rails, a round mirror and a mountain view through the windows" decoding="async" draggable="false">
-        <span class="arc-cap"><h3>The Boutique</h3><span>Come in, look around, try things on</span><br><span class="arc-cta">See all new arrivals →</span></span></span>
+        <span class="arc-cap"><span class="arc-cap-title">The Boutique</span><span>Come in, look around, try things on</span><br><span class="arc-cta">See all new arrivals →</span></span></span>
       </button>
       <button type="button" class="arc-slide" data-index="4" data-filter="all">
         <span class="arc-frame"><img src="img/knitwear.jpg" alt="Folded knitwear — emerald, cream, amber and grey sweaters in a neat stack" decoding="async" draggable="false">
-        <span class="arc-cap"><h3>Knitwear</h3><span>Warm layers for cool evenings</span><br><span class="arc-cta">See all new arrivals →</span></span></span>
+        <span class="arc-cap"><span class="arc-cap-title">Knitwear</span><span>Warm layers for cool evenings</span><br><span class="arc-cta">See all new arrivals →</span></span></span>
       </button>
       <button type="button" class="arc-slide" data-index="5" data-filter="women">
         <span class="arc-frame"><img src="img/mirror.jpg" alt="A customer trying an emerald dress in front of the arched fitting-room mirror" decoding="async" draggable="false">
-        <span class="arc-cap"><h3>The Fitting Room</h3><span>Try before you buy — always</span><br><span class="arc-cta">Shop women's new arrivals →</span></span></span>
+        <span class="arc-cap"><span class="arc-cap-title">The Fitting Room</span><span>Try before you buy — always</span><br><span class="arc-cta">Shop women's new arrivals →</span></span></span>
       </button>
     </div>
   </div>
@@ -581,52 +573,36 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- WHY US — bento -->
+<!-- WHY US — stitched list + photo (replaces the bento grid used on 6/10 sites) -->
 <section class="section" id="why" aria-label="Why shop with us">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Why Urban Threads</span>
-      <h2>A quiet shop that gets it right</h2>
-      <p>No loud sales talk. Just good clothes, honest prices, and time to decide.</p>
-    </div>
-    <div class="bento">
-      <div class="bento-cell bento-photo bento-big reveal">
-        <img src="img/mirror.jpg" alt="A customer trying an emerald dress in front of the arched fitting-room mirror" loading="lazy" decoding="async">
-        <div class="b-photo-cap"><h3>Try before you buy</h3><p>A proper fitting room, good light, and no rush.</p></div>
-      </div>
-      <div class="bento-cell reveal">
-        <span class="b-icon" aria-hidden="true">👨‍👩‍👧</span>
-        <h3>One stop for the family</h3>
-        <p>Men, women and kids — shop for everyone in a single visit.</p>
-      </div>
-      <div class="bento-cell reveal">
-        <span class="b-icon" aria-hidden="true">🏷️</span>
-        <h3>Honest prices</h3>
-        <p>Clear tags, no haggling theatre. What you see is what you pay.</p>
-      </div>
-      <div class="bento-cell bento-photo bento-wide reveal">
+    <div class="why-grid">
+      <figure class="why-photo reveal">
         <img src="img/knitwear.jpg" alt="Folded knitwear — emerald, cream, amber and grey sweaters in a neat stack" loading="lazy" decoding="async">
-        <div class="b-photo-cap"><h3>New stock every week</h3><p>Fresh arrivals land on the rails weekly — sizes XS–XXL.</p></div>
-      </div>
-      <div class="bento-cell reveal">
-        <span class="b-icon" aria-hidden="true">🧵</span>
-        <h3>Fabrics that last</h3>
-        <p>Cotton, chiffon and knits chosen to survive daily wear and many washes.</p>
-      </div>
-      <div class="bento-cell reveal">
-        <span class="b-icon" aria-hidden="true">📍</span>
-        <h3>Right in Janakpur</h3>
-        <p>Easy to reach, easy to pop in. Walk-ins welcome, seven days a week.</p>
+        <figcaption>New stock every week — sizes XS–XXL, while stock lasts.</figcaption>
+      </figure>
+      <div class="why-copy">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why Urban Threads</span>
+          <h2>A quiet shop that gets it right</h2>
+          <p>No loud sales talk. Just good clothes, honest prices, and time to decide.</p>
+        </div>
+        <ul class="why-list">
+          <li class="reveal"><span class="why-no">01</span><div><h3>One stop for the family</h3><p>Men, women and kids — shop for everyone in a single visit.</p></div></li>
+          <li class="reveal"><span class="why-no">02</span><div><h3>Honest prices</h3><p>Clear tags, no haggling theatre. What you see is what you pay.</p></div></li>
+          <li class="reveal"><span class="why-no">03</span><div><h3>Fabrics that last</h3><p>Cotton, chiffon and knits chosen to survive daily wear and many washes.</p></div></li>
+          <li class="reveal"><span class="why-no">04</span><div><h3>Right in Janakpur</h3><p>Easy to reach, easy to pop in. Walk-ins welcome, seven days a week.</p></div></li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- REVIEWS — static grid, no marquee -->
+<!-- REVIEWS — hang tags, static grid -->
 <section class="section reviews" id="reviews" aria-label="What customers say">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">What Customers Say</span>
+      <span class="eyebrow">Pinned to the Board</span>
       <h2>Word of mouth, in their words</h2>
       <p>Sample reviews for the demo — the shop's real customers say the same, in person, most days.</p>
     </div>
@@ -693,9 +669,9 @@ button{font-family:inherit;cursor:pointer}
         </div>
         <div class="builder-total" id="builderTotal" aria-live="polite">
           <div class="row"><span>Subtotal</span><b id="btSub">NPR 0</b></div>
-          <div class="row saving" id="btSaveRow" hidden><span>Bundle saving (10% on 3+ pieces)</span><b id="btSave">− NPR 0</b></div>
+          <div class="row saving" id="btSaveRow" hidden><span>Bundle saving (10% on 2+ pieces)</span><b id="btSave">− NPR 0</b></div>
           <div class="row grand"><span>Sample total</span><b id="btGrand">NPR 0</b></div>
-          <p class="s-note">Sample total only — the shop confirms the real price. Pick 3+ pieces for a 10% bundle saving (sample).</p>
+          <p class="s-note">Sample total only — the shop confirms the real price. Pick 2+ pieces for a 10% bundle saving (sample).</p>
         </div>
         <button type="button" class="btn btn-primary form-submit" id="addToEnquiry">Add these pieces to my enquiry</button>
         <form id="enquiryForm" novalidate>
@@ -791,7 +767,7 @@ button{font-family:inherit;cursor:pointer}
 </footer>
 
 <div class="mobile-cta" role="navigation" aria-label="Quick actions">
-  <a class="btn btn-outline" href="#contact">Call the Shop</a>
+  <a class="btn btn-outline" href="#contact">Call / Visit</a>
   <a class="btn btn-primary" href="#enquiry">Send Enquiry</a>
 </div>
 
@@ -818,75 +794,16 @@ if(navToggle&&mobileNav){
   }));
 }
 
-/* ---------- Iris scroll hero (dot-origin bloom) ---------- */
-const hero=$(".iris-hero"),sticky=$("#irisSticky"),layer=$("#irisLayer"),
-      photo=$("#irisPhoto"),copy=$("#irisCopy"),headline=$("#irisHeadline"),
-      outro=$("#irisOutro"),hint=$("#irisHint"),dot=$("#irisDot");
-function irisMetrics(){
-  const cs=getComputedStyle(sticky);
-  const vh=parseFloat(cs.height)||window.innerHeight;
-  const vw=parseFloat(cs.width)||window.innerWidth;
-  const top=hero.getBoundingClientRect().top+window.scrollY; /* hero, not sticky: a stuck element's rect moves with scroll, which would freeze p at 0 */
-  const total=hero.offsetHeight-vh;
-  return {vh,vw,top,total};
+/* ---------- Scroll hint: fades out within the first 25% of the hero scroll ---------- */
+const hint=$("#scrollHint"),heroEl=$("#top");
+function updateHint(){
+  if(!hint||!heroEl)return;
+  const h=heroEl.offsetHeight||window.innerHeight;
+  hint.style.opacity=String(1-clamp(window.scrollY/(h*0.25),0,1));
 }
-let irisDotPt=null;
-function measureDot(){
-  if(!dot)return;
-  const r=dot.getBoundingClientRect();
-  irisDotPt={x:r.left+r.width/2,y:r.top+r.height/2};
-  requestAnimationFrame(updateIris);
-}
-function updateIris(){
-  if(!hero||!layer||!photo||!copy||!headline||!outro)return;
-  const m=irisMetrics();
-  if(m.total<=0)return;
-  const p=clamp((window.scrollY-m.top)/m.total,0,1);
-  /* Copy fades out by p=0.28; headline over the photo fades in 0.34→0.55, out 0.82→0.95; outro fades in 0.88→1. */
-  copy.style.opacity=p<0.16?1:String(Math.max(0,1-(p-0.16)/0.12));
-  copy.style.transform="translateY("+(-30*p)+"px)";
-  copy.style.pointerEvents=p>0.25?"none":"";
-  headline.style.opacity=p<0.34?0:(p<0.55?String((p-0.34)/0.21):(p<0.82?1:String(Math.max(0,1-(p-0.82)/0.13))));
-  outro.style.opacity=p<0.88?0:String((p-0.88)/0.12);
-  outro.style.pointerEvents=p>0.96?"auto":"none";
-  if(hint)hint.style.opacity=p>0.08?0:1;
-  let cx,cy;
-  if(irisDotPt){
-    const stickyTop=sticky.getBoundingClientRect().top;
-    const lx=irisDotPt.x-sticky.getBoundingClientRect().left;
-    const ly=irisDotPt.y-stickyTop;
-    const t=clamp(p/0.22,0,1);
-    cx=lx+(m.vw/2-lx)*t; cy=ly+(m.vh/2-ly)*t;
-  }else{cx=m.vw/2;cy=m.vh/2;}
-  const startR=16, endR=Math.hypot(m.vw,m.vh)*0.75;
-  const open=clamp(p/0.88,0,1);
-  const eased=open*open*(3-2*open);
-  const r=startR+(endR-startR)*eased;
-  layer.style.clipPath="circle("+r.toFixed(1)+"px at "+cx.toFixed(1)+"px "+cy.toFixed(1)+"px)";
-  photo.style.transform="scale("+(1.14-0.14*eased).toFixed(3)+")";
-  const outroFocusables=$$("a,button",outro);
-  outroFocusables.forEach(el=>{el.tabIndex=p>0.96?0:-1;});
-}
-let heroReady=false;
-function tryEnableIris(){
-  if(heroReady)return;
-  if(!hero||!sticky)return;
-  if(reduced)return; /* no iris: normal hero fallback (see CSS) */
-  hero.classList.add("is-iris-ready");
-  heroReady=true;
-  measureDot();
-  updateIris();
-}
-window.addEventListener("scroll",()=>{if(heroReady)requestAnimationFrame(updateIris);},{passive:true});
-window.addEventListener("resize",()=>{if(heroReady){measureDot();updateIris();}});
-window.addEventListener("load",()=>{if(heroReady)measureDot();});
-setTimeout(()=>{if(heroReady)measureDot();},600);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(heroReady)measureDot();});
-tryEnableIris();
-
-/* ---------- Marquee: duplicate the strip content once for a seamless loop ---------- */
-const track=$("#marqueeTrack");
-if(track){track.innerHTML+=track.innerHTML;}
+window.addEventListener("scroll",()=>requestAnimationFrame(updateHint),{passive:true});
+window.addEventListener("resize",updateHint);
+updateHint();
 
 /* ---------- Gentle reveals ---------- */
 const revealEls=$$(".reveal");
@@ -896,29 +813,6 @@ if("IntersectionObserver" in window&&!reduced){
   },{threshold:0.12,rootMargin:"0px 0px -40px 0px"});
   revealEls.forEach(el=>io.observe(el));
 }else{revealEls.forEach(el=>el.classList.add("in"));}
-
-/* ---------- Count-up stats ---------- */
-const ticks=$$(".tick");
-function runTickers(){
-  ticks.forEach(el=>{
-    const target=parseFloat(el.dataset.target||"0"),suffix=el.dataset.suffix||"";
-    if(reduced){el.textContent=target+suffix;return;}
-    const dur=1100,t0=performance.now();
-    const step=now=>{
-      const k=clamp((now-t0)/dur,0,1);
-      el.textContent=Math.round(target*(1-Math.pow(1-k,3)))+suffix;
-      if(k<1)requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  });
-}
-const statsSec=$(".stats");
-if(statsSec&&"IntersectionObserver" in window){
-  const so=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{if(e.isIntersecting){runTickers();so.disconnect();}});
-  },{threshold:0.35});
-  so.observe(statsSec);
-}else{runTickers();}
 
 /* ---------- Arc Gallery (21st.dev #5509, vanilla recreation) ---------- */
 const viewport=$("#arcViewport"),stage=$("#arcStage");
